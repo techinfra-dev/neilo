@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@keyframes neo-float { 0%,100%{ transform: translateY(0) rotate(-2deg);} 50%{ transform: translateY(-7%) rotate(2deg);} }
+@keyframes neo-bob { 0%,100%{ transform: translateY(0) rotate(-3deg) scale(1,1);} 25%{ transform: translateY(-7%) rotate(2deg) scale(1.03,0.97);} 50%{ transform: translateY(-11%) rotate(3deg) scale(0.98,1.03);} 75%{ transform: translateY(-4%) rotate(-2deg) scale(1.02,0.98);} }
+@keyframes neo-antenna { 0%,100%{ transform: rotate(-12deg);} 50%{ transform: rotate(12deg);} }
+@keyframes neo-look { 0%,28%{ transform: translateX(0);} 44%,58%{ transform: translateX(0.045em);} 72%,88%{ transform: translateX(-0.045em);} 100%{ transform: translateX(0);} }
+@keyframes neo-blush { 0%,100%{ opacity: 0.45;} 50%{ opacity: 1;} }
+@keyframes neo-talk { 0%,66%,100%{ transform: translateX(-50%) scaleY(1);} 75%{ transform: translateX(-50%) scaleY(1.7);} 83%{ transform: translateX(-50%) scaleY(0.55);} 91%{ transform: translateX(-50%) scaleY(1.4);} }
+@keyframes neo-pulse { 0%,100%{ box-shadow: 0 0 0.18em 0.04em var(--glow);} 50%{ box-shadow: 0 0 0.34em 0.1em var(--glow);} }
+@keyframes neo-blink { 0%,92%,100%{ transform: scaleY(1);} 96%{ transform: scaleY(0.12);} }
+</style>
+</helmet>
+<div style="font-size: {{ size }}px; width: 1em; height: 1.06em; position: relative; display: flex; flex-direction: column; align-items: center; animation: neo-bob 3.4s ease-in-out infinite; transform-origin: 50% 92%; will-change: transform;">
+  <div style="display: flex; flex-direction: column; align-items: center; transform-origin: 50% 100%; animation: neo-antenna 2.8s ease-in-out infinite; margin-bottom: -0.04em;">
+    <div style="--glow: oklch(0.80 0.16 200); width: 0.055em; height: 0.16em; background: linear-gradient(oklch(0.80 0.16 200), oklch(0.62 0.26 300)); border-radius: 0.05em; margin-bottom: -0.02em;"></div>
+    <div style="--glow: oklch(0.80 0.16 200); width: 0.15em; height: 0.15em; border-radius: 50%; background: oklch(0.82 0.17 195); animation: neo-pulse 2.4s ease-in-out infinite; z-index: 2;"></div>
+  </div>
+  <div style="position: relative; width: 0.82em; height: 0.78em; border-radius: 46% 46% 44% 44% / 52% 52% 48% 48%; background: linear-gradient(150deg, oklch(0.66 0.24 295) 0%, oklch(0.58 0.27 320) 55%, oklch(0.62 0.26 300) 100%); box-shadow: inset 0 0.06em 0.12em oklch(0.86 0.12 280 / 0.55), inset 0 -0.08em 0.14em oklch(0.30 0.18 300 / 0.6), 0 0.1em 0.4em oklch(0.62 0.26 300 / 0.55); overflow: hidden;">
+    <div style="position: absolute; top: 0.1em; left: 0.12em; width: 0.58em; height: 0.34em; border-radius: 50%; background: radial-gradient(ellipse at 40% 30%, oklch(0.92 0.06 280 / 0.5), transparent 70%);"></div>
+    <div style="position: absolute; top: 0.18em; left: 0.13em; width: 0.25em; height: 0.27em; border-radius: 50%; background: #fff; box-shadow: 0 0.01em 0.03em oklch(0.30 0.1 300 / 0.4); animation: neo-blink 5.5s ease-in-out infinite;">
+      <div style="position: absolute; bottom: 0.04em; left: 0.07em; width: 0.13em; height: 0.13em; border-radius: 50%; background: oklch(0.22 0.06 290); animation: neo-look 4s ease-in-out infinite;"></div>
+      <div style="position: absolute; top: 0.05em; left: 0.05em; width: 0.05em; height: 0.05em; border-radius: 50%; background: #fff;"></div>
+    </div>
+    <div style="position: absolute; top: 0.18em; right: 0.13em; width: 0.25em; height: 0.27em; border-radius: 50%; background: #fff; box-shadow: 0 0.01em 0.03em oklch(0.30 0.1 300 / 0.4); animation: neo-blink 5.5s ease-in-out infinite;">
+      <div style="position: absolute; bottom: 0.04em; left: 0.05em; width: 0.13em; height: 0.13em; border-radius: 50%; background: oklch(0.22 0.06 290); animation: neo-look 4s ease-in-out infinite;"></div>
+      <div style="position: absolute; top: 0.05em; left: 0.05em; width: 0.05em; height: 0.05em; border-radius: 50%; background: #fff;"></div>
+    </div>
+    <div style="position: absolute; top: 0.46em; left: 0.12em; width: 0.13em; height: 0.08em; border-radius: 50%; background: oklch(0.72 0.25 350 / 0.6); animation: neo-blush 2.6s ease-in-out infinite;"></div>
+    <div style="position: absolute; top: 0.46em; right: 0.12em; width: 0.13em; height: 0.08em; border-radius: 50%; background: oklch(0.72 0.25 350 / 0.6); animation: neo-blush 2.6s ease-in-out infinite;"></div>
+    <div style="position: absolute; top: 0.47em; left: 50%; transform: translateX(-50%); transform-origin: 50% 0%; width: 0.26em; height: 0.15em; background: oklch(0.20 0.05 300); border-radius: 0 0 0.2em 0.2em; box-shadow: inset 0 -0.03em 0 oklch(0.70 0.25 350 / 0.5); animation: neo-talk 3s ease-in-out infinite;"></div>
+  </div>
+  <div style="width: 0.5em; height: 0.07em; border-radius: 50%; background: oklch(0.40 0.18 300 / 0.45); filter: blur(0.02em); margin-top: 0.02em;"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 200, &quot;height&quot;: 220}, &quot;size&quot;: {&quot;editor&quot;: &quot;int&quot;, &quot;default&quot;: 160, &quot;tsType&quot;: &quot;number&quot;, &quot;min&quot;: 40, &quot;max&quot;: 400, &quot;unit&quot;: &quot;px&quot;}}"></script>
+</body>
+</html>

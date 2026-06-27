@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<template id="__bundler_thumbnail">
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<rect width="100" height="100" rx="18" fill="#0c0a1a"/>
+<rect x="48" y="20" width="4" height="12" rx="2" fill="#5fe6ff"/>
+<circle cx="50" cy="18" r="5" fill="#5fe6ff"/>
+<circle cx="50" cy="58" r="26" fill="#9a5cf0"/>
+<circle cx="42" cy="54" r="8" fill="#fff"/><circle cx="58" cy="54" r="8" fill="#fff"/>
+<circle cx="43" cy="55" r="4" fill="#241a3a"/><circle cx="57" cy="55" r="4" fill="#241a3a"/>
+<path d="M40 66 a10 8 0 0 0 20 0 z" fill="#3a1326"/>
+</svg>
+</template>
+<x-dc>
+<helmet>
+<title>neilo.me — Play, Create & Share Free Kids' Games</title>
+<meta name="description" content="neilo.me is the friendly arcade where kids play, create and share their own games. Upload a Scratch project in seconds and let the world play. 100% family-safe.">
+<meta name="keywords" content="kids games, free online games, scratch games, learn to code, make games, neilo, family friendly games, browser games">
+<meta property="og:title" content="neilo.me — Play, Create & Share Free Kids' Games">
+<meta property="og:description" content="The friendly arcade where kids play, create and share their own games. Family-safe and free.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://neilo.me/">
+<meta property="og:image" content="https://neilo.me/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0b1e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{ box-sizing: border-box; }
+  body{ margin: 0; background: #0c0a1a; color: oklch(0.96 0.012 285); font-family: 'Nunito', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  ::selection{ background: oklch(0.62 0.26 300 / 0.5); }
+  ::-webkit-scrollbar{ height: 8px; width: 8px; }
+  ::-webkit-scrollbar-thumb{ background: oklch(0.40 0.08 290); border-radius: 8px; }
+  @keyframes nl-marquee{ from{ transform: translateX(0);} to{ transform: translateX(-50%);} }
+  @keyframes nl-up{ from{ transform: translateY(16px);} to{ transform: translateY(0);} }
+  @keyframes nl-glow{ 0%,100%{ opacity: 0.55;} 50%{ opacity: 1;} }
+  @keyframes nl-introIn{ 0%{ transform: scale(0.2) translateY(60px); opacity: 0;} 55%{ transform: scale(1.14) translateY(0); opacity: 1;} 70%{ transform: scale(0.92);} 84%{ transform: scale(1.05);} 100%{ transform: scale(1);} }
+  @keyframes nl-introWiggle{ 0%,100%{ transform: rotate(-8deg);} 50%{ transform: rotate(8deg);} }
+  @keyframes nl-introText{ 0%,45%{ opacity: 0; transform: translateY(14px);} 100%{ opacity: 1; transform: translateY(0);} }
+  @keyframes nl-introFade{ from{ opacity: 1;} to{ opacity: 0;} }
+  @keyframes nl-introHop{ 0%,100%{ transform: translateY(0);} 40%{ transform: translateY(-24%);} 68%{ transform: translateY(0);} 84%{ transform: translateY(-9%);} }
+  .nl-rail::-webkit-scrollbar{ height: 6px; }
+</style>
+<script src="neilo-arcade.js"></script>
+</helmet>
+<div style="min-height: 100vh; position: relative; overflow: hidden; background:
+   radial-gradient(900px 500px at 12% -5%, oklch(0.62 0.26 300 / 0.28), transparent 60%),
+   radial-gradient(800px 500px at 92% 0%, oklch(0.80 0.16 200 / 0.18), transparent 55%),
+   radial-gradient(700px 600px at 80% 100%, oklch(0.70 0.25 350 / 0.14), transparent 60%);">
+
+  <!-- ===== SPLASH INTRO ===== -->
+  <sc-if value="{{ intro }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ dismissIntro }}" style="position: fixed; inset: 0; z-index: 999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; cursor: pointer; background: radial-gradient(900px 620px at 50% 42%, oklch(0.30 0.13 300), #0c0a1a 72%); animation: nl-introFade .5s ease both 2.9s;">
+    <div style="animation: nl-introIn 1s cubic-bezier(.22,1.5,.4,1) both;">
+      <div style="animation: nl-introHop .72s ease-in-out 1.95s 2;">
+        <div style="transform-origin: 50% 82%; animation: nl-introWiggle .8s ease-in-out .95s 2;">
+          <dc-import name="NeiloMascot" size="210" hint-size="210px,224px"></dc-import>
+        </div>
+      </div>
+    </div>
+    <div style="text-align: center; animation: nl-introText 1.7s ease both;">
+      <div style="font-family: 'Fredoka'; font-weight: 700; font-size: clamp(34px,8vw,58px); letter-spacing: -1.5px; background: linear-gradient(96deg, oklch(0.82 0.17 195), oklch(0.66 0.26 300) 55%, oklch(0.72 0.25 350)); -webkit-background-clip: text; background-clip: text; color: transparent;">neilo<span style="-webkit-text-fill-color: oklch(0.85 0.20 125); color: oklch(0.85 0.20 125);">.me</span></div>
+      <div style="font-family: 'Fredoka'; font-weight: 500; font-size: 17px; color: oklch(0.82 0.03 285); margin-top: 4px;">Hi, I'm <strong style="color:#fff;">neilo</strong> — let's play! 🎮</div>
+    </div>
+    <div style="position: absolute; bottom: 28px; font-size: 13px; color: oklch(0.6 0.04 290);">tap to skip</div>
+  </div>
+  </sc-if>
+
+  <!-- ===== TOP NAV ===== -->
+  <header style="position: sticky; top: 0; z-index: 50; backdrop-filter: blur(14px); background: oklch(0.16 0.03 285 / 0.78); border-bottom: 1px solid oklch(0.34 0.05 290 / 0.5);">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 12px clamp(12px,3vw,22px); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px;">
+      <div onClick="{{ goHome }}" style="display: flex; align-items: center; gap: 9px; cursor: pointer; flex-shrink: 0;">
+        <div style="width: 38px; height: 40px;"><dc-import name="NeiloMascot" size="38" hint-size="38px,40px"></dc-import></div>
+        <span style="font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 27px; letter-spacing: -0.5px; background: linear-gradient(96deg, oklch(0.82 0.17 195), oklch(0.66 0.26 300) 55%, oklch(0.72 0.25 350)); -webkit-background-clip: text; background-clip: text; color: transparent;">neilo<span style="color: oklch(0.85 0.20 125); -webkit-text-fill-color: oklch(0.85 0.20 125);">.me</span></span>
+      </div>
+
+      <nav style="display: flex; flex-wrap: wrap; gap: 4px; margin-left: 6px;">
+        <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="4">
+          <button onClick="{{ n.onClick }}" style="font-family: 'Fredoka', sans-serif; font-weight: 500; font-size: 15px; padding: 8px 15px; border-radius: 11px; border: none; cursor: pointer; background: {{ n.bg }}; color: {{ n.color }}; transition: all .15s;" style-hover="background: oklch(0.30 0.05 290 / 0.6); color: #fff;">{{ n.label }}</button>
+        </sc-for>
+      </nav>
+
+      <div style="flex: 1 1 180px; max-width: 340px; margin-left: auto; position: relative;">
+        <input value="{{ query }}" onInput="{{ setQuery }}" onFocus="{{ goBrowse }}" placeholder="Search games…" style="width: 100%; font-family: 'Nunito'; font-size: 14px; font-weight: 600; padding: 10px 14px 10px 38px; border-radius: 12px; border: 1px solid oklch(0.36 0.05 290 / 0.6); background: oklch(0.20 0.03 288 / 0.7); color: #fff; outline: none;">
+        <div style="position: absolute; left: 13px; top: 50%; transform: translateY(-50%); width: 14px; height: 14px; border: 2px solid oklch(0.70 0.04 290); border-radius: 50%;"><div style="position: absolute; width: 6px; height: 2px; background: oklch(0.70 0.04 290); transform: rotate(45deg); top: 12px; left: 9px; border-radius: 2px;"></div></div>
+      </div>
+
+      <button onClick="{{ goUpload }}" style="display: flex; align-items: center; gap: 7px; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 15px; padding: 9px 17px; border-radius: 12px; border: none; cursor: pointer; color: #14101f; background: linear-gradient(96deg, oklch(0.85 0.20 125), oklch(0.82 0.17 195)); box-shadow: 0 4px 18px oklch(0.82 0.17 195 / 0.45); white-space: nowrap;" style-hover="filter: brightness(1.08); transform: translateY(-1px);">＋ Upload game</button>
+
+      <button onClick="{{ toggleMute }}" title="{{ soundTitle }}" style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; cursor: pointer; background: oklch(0.20 0.03 288 / 0.7); border: 1px solid oklch(0.36 0.05 290 / 0.6); font-size: 17px; line-height: 1; display: flex; align-items: center; justify-content: center;" style-hover="background: oklch(0.30 0.05 290);">{{ soundIcon }}</button>
+      <div onClick="{{ goProfile }}" title="Your profile" style="width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; cursor: pointer; background: linear-gradient(140deg, oklch(0.66 0.26 300), oklch(0.70 0.25 350)); display: flex; align-items: center; justify-content: center; font-family: 'Fredoka'; font-weight: 700; color: #fff; font-size: 17px; border: 2px solid oklch(0.85 0.20 125 / 0.7);">N</div>
+    </div>
+  </header>
+
+  <main style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(12px,3vw,22px) 80px;">
+
+  <!-- ============ HOME ============ -->
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+  <div>
+    <!-- layout switcher -->
+    <div style="display: flex; align-items: center; gap: 10px; padding: 22px 0 6px;">
+      <span style="font-size: 12px; font-weight: 700; letter-spacing: 1px; color: oklch(0.66 0.04 290); text-transform: uppercase;">Home layout</span>
+      <div style="display: flex; gap: 4px; background: oklch(0.20 0.03 288 / 0.7); padding: 4px; border-radius: 12px; border: 1px solid oklch(0.34 0.05 290 / 0.5);">
+        <sc-for list="{{ homeStyles }}" as="h" hint-placeholder-count="3">
+          <button onClick="{{ h.onClick }}" style="font-family: 'Fredoka'; font-weight: 500; font-size: 13px; padding: 6px 14px; border-radius: 9px; border: none; cursor: pointer; background: {{ h.bg }}; color: {{ h.color }};">{{ h.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <!-- HERO: spotlight -->
+    <sc-if value="{{ isSpotlight }}" hint-placeholder-val="{{ true }}">
+    <section style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center; padding: 26px 0 36px; animation: nl-up .5s ease both;">
+      <div style="flex: 1 1 360px; min-width: 0;">
+        <div style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; letter-spacing: 0.5px; color: oklch(0.85 0.20 125); background: oklch(0.85 0.20 125 / 0.12); padding: 6px 13px; border-radius: 999px; border: 1px solid oklch(0.85 0.20 125 / 0.35); margin-bottom: 18px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: oklch(0.85 0.20 125); animation: nl-glow 1.6s infinite;"></span>FRESH GAMES EVERY WEEK</div>
+        <h1 style="font-family: 'Fredoka'; font-weight: 700; font-size: clamp(36px, 7vw, 62px); line-height: 1.0; margin: 0 0 18px; letter-spacing: -1.5px;">Play. <span style="background: linear-gradient(96deg, oklch(0.82 0.17 195), oklch(0.66 0.26 300)); -webkit-background-clip: text; background-clip: text; color: transparent;">Create.</span> <span style="background: linear-gradient(96deg, oklch(0.70 0.25 350), oklch(0.85 0.20 125)); -webkit-background-clip: text; background-clip: text; color: transparent;">Share.</span></h1>
+        <p style="font-size: 18px; line-height: 1.5; color: oklch(0.80 0.03 285); max-width: 440px; margin: 0 0 26px;">The friendly arcade made <strong style="color:#fff;">by kids, for kids</strong>. Play hundreds of games — then upload your own Scratch creation and let the whole world play it.</p>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <button onClick="{{ goBrowse }}" style="font-family: 'Fredoka'; font-weight: 600; font-size: 17px; padding: 14px 26px; border-radius: 14px; border: none; cursor: pointer; color: #fff; background: linear-gradient(96deg, oklch(0.66 0.26 300), oklch(0.70 0.25 350)); box-shadow: 0 8px 26px oklch(0.66 0.26 300 / 0.5);" style-hover="transform: translateY(-2px);">▶ Browse games</button>
+          <button onClick="{{ goUpload }}" style="font-family: 'Fredoka'; font-weight: 600; font-size: 17px; padding: 14px 26px; border-radius: 14px; cursor: pointer; color: #fff; background: oklch(0.24 0.03 288 / 0.8); border: 1px solid oklch(0.40 0.05 290);" style-hover="background: oklch(0.30 0.05 290);">Upload your game</button>
+        </div>
+        <div style="display: flex; gap: 26px; margin-top: 30px;">
+          <div><div style="font-family: 'Fredoka'; font-weight: 700; font-size: 24px; color: oklch(0.82 0.17 195);">600+</div><div style="font-size: 13px; color: oklch(0.66 0.04 290);">free games</div></div>
+          <div><div style="font-family: 'Fredoka'; font-weight: 700; font-size: 24px; color: oklch(0.85 0.20 125);">12k</div><div style="font-size: 13px; color: oklch(0.66 0.04 290);">young creators</div></div>
+          <div><div style="font-family: 'Fredoka'; font-weight: 700; font-size: 24px; color: oklch(0.70 0.25 350);">100%</div><div style="font-size: 13px; color: oklch(0.66 0.04 290);">family-safe</div></div>
+        </div>
+      </div>
+      <div style="position: relative; flex: 1 1 340px; min-width: 0;">
+        <div onClick="{{ giggleNeilo }}" title="Tap me — hee hee!" style="position: absolute; right: -6px; top: -78px; z-index: 3; width: 140px; height: 150px; cursor: pointer; filter: drop-shadow(0 12px 28px oklch(0.66 0.26 300 / 0.5));"><dc-import name="NeiloMascot" size="140" hint-size="140px,150px"></dc-import></div>
+        <div onClick="{{ featured.open }}" style="position: relative; border-radius: 24px; overflow: hidden; cursor: pointer; box-shadow: 0 24px 60px oklch(0.10 0.04 290 / 0.7); border: 1px solid oklch(0.42 0.05 290 / 0.6);" style-hover="transform: translateY(-3px);">
+          <div style="height: 320px; background: {{ featured.cover }}; position: relative; display: flex; align-items: flex-end;">
+            <div style="position: absolute; inset: 0; background: radial-gradient(120% 90% at 70% 10%, #fff3 0%, transparent 45%);"></div>
+            <div style="position: absolute; top: 16px; left: 16px; font-size: 12px; font-weight: 800; letter-spacing: 0.5px; color: #fff; background: #0009; padding: 6px 12px; border-radius: 999px; backdrop-filter: blur(4px);">⭐ STAFF PICK</div>
+            <div style="position: relative; padding: 22px; width: 100%; background: linear-gradient(transparent, oklch(0.10 0.04 290 / 0.85));">
+              <div style="font-family: 'Fredoka'; font-weight: 700; font-size: 30px; color: #fff; line-height: 1;">{{ featured.title }}</div>
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 10px;">
+                <span style="font-size: 14px; color: #fffc; font-weight: 700;">by {{ featured.creator }} · {{ featured.plays }} plays</span>
+                <span style="font-family: 'Fredoka'; font-weight: 600; font-size: 15px; color: #14101f; background: oklch(0.85 0.20 125); padding: 9px 18px; border-radius: 11px;">▶ Play now</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    </sc-if>
+
+    <!-- HERO: grid -->
+    <sc-if value="{{ isGrid }}" hint-placeholder-val="{{ true }}">
+    <section style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px; padding: 22px clamp(16px,3vw,24px); margin: 14px 0 30px; border-radius: 20px; background: linear-gradient(100deg, oklch(0.66 0.26 300 / 0.22), oklch(0.80 0.16 200 / 0.14)); border: 1px solid oklch(0.42 0.05 290 / 0.5); animation: nl-up .5s ease both;">
+      <div style="width: 70px; height: 74px; flex-shrink: 0;"><dc-import name="NeiloMascot" size="70" hint-size="70px,74px"></dc-import></div>
+      <div style="flex: 1;">
+        <h1 style="font-family: 'Fredoka'; font-weight: 700; font-size: 30px; margin: 0; letter-spacing: -0.5px;">Hundreds of games, ready to play</h1>
+        <p style="margin: 4px 0 0; color: oklch(0.80 0.03 285); font-size: 15px;">No downloads, no sign-up to play. Jump straight in.</p>
+      </div>
+      <button onClick="{{ goUpload }}" style="font-family: 'Fredoka'; font-weight: 600; font-size: 16px; padding: 13px 24px; border-radius: 13px; border: none; cursor: pointer; color: #14101f; background: linear-gradient(96deg, oklch(0.85 0.20 125), oklch(0.82 0.17 195)); white-space: nowrap;">＋ Add yours</button>
+    </section>
+    </sc-if>
+
+    <!-- HERO: magazine -->
+    <sc-if value="{{ isMag }}" hint-placeholder-val="{{ true }}">
+    <section style="position: relative; padding: 40px 28px; margin: 14px 0 26px; border-radius: 24px; text-align: center; overflow: hidden; background: linear-gradient(135deg, oklch(0.24 0.05 300), oklch(0.18 0.04 285)); border: 1px solid oklch(0.42 0.05 290 / 0.5); animation: nl-up .5s ease both;">
+      <div style="position: absolute; left: 5%; top: 30%; width: 60px; height: 64px; opacity: .9;"><dc-import name="NeiloMascot" size="60" hint-size="60px,64px"></dc-import></div>
+      <h1 style="font-family: 'Fredoka'; font-weight: 700; font-size: clamp(30px, 6vw, 46px); margin: 0 0 8px; letter-spacing: -1px;">Welcome to the arcade</h1>
+      <p style="margin: 0 auto; max-width: 460px; color: oklch(0.82 0.03 285); font-size: 17px;">Hand-picked games from young creators around the world. Scroll the rails and find your next favorite.</p>
+    </section>
+    </sc-if>
+
+    <!-- category marquee -->
+    <div style="overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); margin: 6px 0 22px;">
+      <div style="display: flex; gap: 10px; width: max-content; animation: nl-marquee 26s linear infinite;">
+        <sc-for list="{{ marquee }}" as="m" hint-placeholder-count="18">
+          <button onClick="{{ m.onClick }}" style="font-family: 'Fredoka'; font-weight: 500; font-size: 14px; white-space: nowrap; padding: 8px 16px; border-radius: 999px; border: 1px solid {{ m.color }}; background: oklch(0.20 0.03 288 / 0.6); color: {{ m.color }}; cursor: pointer;">{{ m.name }}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <!-- home banner ad -->
+    <div style="display: flex; align-items: center; justify-content: center; gap: 14px; height: 104px; border-radius: 16px; border: 1.5px dashed oklch(0.50 0.06 290 / 0.7); background: oklch(0.18 0.03 288 / 0.5); margin-bottom: 30px; position: relative;">
+      <span style="position: absolute; top: 8px; left: 12px; font-size: 10px; font-weight: 800; letter-spacing: 1px; color: oklch(0.60 0.04 290); text-transform: uppercase;">Advertisement · family-safe</span>
+      <span style="font-family: ui-monospace, monospace; font-size: 13px; color: oklch(0.62 0.04 290);">[ 728 × 90 leaderboard ad slot ]</span>
+    </div>
+
+    <!-- spotlight + grid layouts: a grid of games -->
+    <sc-if value="{{ showGrid }}" hint-placeholder-val="{{ true }}">
+    <div>
+      <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 16px;">
+        <h2 style="font-family: 'Fredoka'; font-weight: 700; font-size: 26px; margin: 0;">🔥 Popular this week</h2>
+        <button onClick="{{ goBrowse }}" style="font-family: 'Fredoka'; font-weight: 500; font-size: 14px; background: none; border: none; color: oklch(0.82 0.17 195); cursor: pointer;">See all →</button>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px;">
+        <sc-for list="{{ popular }}" as="g" hint-placeholder-count="8">
+          <div onClick="{{ g.open }}" style="border-radius: 16px; overflow: hidden; cursor: pointer; background: oklch(0.19 0.03 288 / 0.8); border: 1px solid oklch(0.36 0.05 290 / 0.5); transition: transform .16s, box-shadow .16s;" style-hover="transform: translateY(-4px); box-shadow: 0 14px 34px oklch(0.10 0.04 290 / 0.6);">
+            <div style="height: 132px; background: {{ g.cover }}; position: relative; display: flex; align-items: flex-end; padding: 10px;">
+              <div style="position: absolute; inset: 0; background: radial-gradient(110% 80% at 70% 15%, #fff3, transparent 50%);"></div>
+              <span style="position: relative; font-size: 11px; font-weight: 800; color: #fff; background: #0007; padding: 4px 9px; border-radius: 999px; backdrop-filter: blur(3px);">{{ g.cat }}</span>
+            </div>
+            <div style="padding: 11px 13px 13px;">
+              <div style="font-family: 'Fredoka'; font-weight: 600; font-size: 16px; color: #fff; line-height: 1.1;">{{ g.title }}</div>
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 6px;">
+                <span style="font-size: 12.5px; color: oklch(0.68 0.04 290);">by {{ g.creator }}</span>
+                <span style="font-size: 12.5px; font-weight: 700; color: oklch(0.85 0.20 125);">▶ {{ g.plays }}</span>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- magazine layout: rails -->
+    <sc-if value="{{ isMag }}" hint-placeholder-val="{{ true }}">
+    <div>
+      <sc-for list="{{ rails }}" as="r" hint-placeholder-count="3">
+        <div style="margin-bottom: 30px;">
+          <h2 style="font-family: 'Fredoka'; font-weight: 700; font-size: 23px; margin: 0 0 13px;">{{ r.title }}</h2>
+          <div class="nl-rail" style="display: flex; gap: 14px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x mandatory;">
+            <sc-for list="{{ r.games }}" as="g" hint-placeholder-count="6">
+              <div onClick="{{ g.open }}" style="flex: 0 0 210px; scroll-snap-align: start; border-radius: 16px; overflow: hidden; cursor: pointer; background: oklch(0.19 0.03 288 / 0.8); border: 1px solid oklch(0.36 0.05 290 / 0.5);" style-hover="transform: translateY(-4px);">
+                <div style="height: 124px; background: {{ g.cover }}; position: relative; display: flex; align-items: flex-end; padding: 10px;">
+                  <div style="position: absolute; inset: 0; background: radial-gradient(110% 80% at 70% 15%, #fff3, transparent 50%);"></div>
+                  <span style="position: relative; font-size: 11px; font-weight: 800; color: #fff; background: #0007; padding: 4px 9px; border-radius: 999px;">{{ g.cat }}</span>
+                </div>
+                <div style="padding: 10px 12px 12px;">
+                  <div style="font-family: 'Fredoka'; font-weight: 600; font-size: 15px; color: #fff;">{{ g.title }}</div>
+                  <div style="font-size: 12px; color: oklch(0.68 0.04 290); margin-top: 4px;">by {{ g.creator }} · ▶ {{ g.plays }}</div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    </sc-if>
+  </div>
+  </sc-if>
+
+  <!-- ============ BROWSE ============ -->
+  <sc-if value="{{ isBrowse }}" hint-placeholder-val="{{ true }}">
+  <div style="padding-top: 26px; animation: nl-up .4s ease both;">
+    <h1 style="font-family: 'Fredoka'; font-weight: 700; font-size: 34px; margin: 0 0 4px;">Browse games</h1>
+    <p style="color: oklch(0.74 0.03 285); margin: 0 0 20px;">{{ resultLabel }}</p>
+    <div style="display: flex; gap: 9px; flex-wrap: wrap; margin-bottom: 24px;">
+      <sc-for list="{{ catChips }}" as="c" hint-placeholder-count="9">
+        <button onClick="{{ c.onClick }}" style="font-family: 'Fredoka'; font-weight: 500; font-size: 14px; padding: 9px 17px; border-radius: 999px; cursor: pointer; border: 1px solid {{ c.border }}; background: {{ c.bg }}; color: {{ c.color }};">{{ c.name }}</button>
+      </sc-for>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px;">
+      <sc-for list="{{ filteredGames }}" as="g" hint-placeholder-count="12">
+        <div onClick="{{ g.open }}" style="border-radius: 16px; overflow: hidden; cursor: pointer; background: oklch(0.19 0.03 288 / 0.8); border: 1px solid oklch(0.36 0.05 290 / 0.5); transition: transform .16s, box-shadow .16s;" style-hover="transform: translateY(-4px); box-shadow: 0 14px 34px oklch(0.10 0.04 290 / 0.6);">
+          <div style="height: 132px; background: {{ g.cover }}; position: relative; display: flex; align-items: flex-end; padding: 10px;">
+            <div style="position: absolute; inset: 0; background: radial-gradient(110% 80% at 70% 15%, #fff3, transparent 50%);"></div>
+            <span style="position: relative; font-size: 11px; font-weight: 800; color: #fff; background: #0007; padding: 4px 9px; border-radius: 999px;">{{ g.cat }}</span>
+          </div>
+          <div style="padding: 11px 13px 13px;">
+            <div style="font-family: 'Fredoka'; font-weight: 600; font-size: 16px; color: #fff;">{{ g.title }}</div>
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 6px;">
+              <span style="font-size: 12.5px; color: oklch(0.68 0.04 290);">by {{ g.creator }}</span>
+              <span style="font-size: 12.5px; font-weight: 700; color: oklch(0.85 0.20 125);">▶ {{ g.plays }}</span>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ============ PLAY ============ -->
+  <sc-if value="{{ isPlay }}" hint-placeholder-val="{{ true }}">
+  <div style="padding-top: 22px; animation: nl-up .4s ease both;">
+    <button onClick="{{ goBrowse }}" style="font-family: 'Fredoka'; font-weight: 500; font-size: 14px; background: none; border: none; color: oklch(0.74 0.03 285); cursor: pointer; margin-bottom: 14px;">← Back to games</button>
+    <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start;">
+      <div style="flex: 999 1 440px; min-width: 0;">
+        <!-- player stage -->
+        <div style="position: relative; border-radius: 18px; overflow: hidden; background: #07060f; border: 1px solid oklch(0.40 0.05 290 / 0.6); aspect-ratio: 4 / 3;">
+          <!-- loading backdrop -->
+          <div style="position: absolute; inset: 0; background: {{ current.cover }}; opacity: 0.35;"></div>
+          <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;">
+            <div style="width: 56px; height: 60px;"><dc-import name="NeiloMascot" size="56" hint-size="56px,60px"></dc-import></div>
+            <div style="font-family: ui-monospace, monospace; font-size: 12px; color: #fff9;">Loading {{ current.title }}…</div>
+          </div>
+          <!-- playable demo game -->
+          <sc-if value="{{ gameReady }}" hint-placeholder-val="{{ false }}">
+            <canvas id="neilo-game-canvas" onClick="{{ canvasClick }}" style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; display: block; cursor: pointer; touch-action: none;"></canvas>
+          </sc-if>
+          <!-- pre-roll ad overlay -->
+          <sc-if value="{{ adPlaying }}" hint-placeholder-val="{{ true }}">
+          <div style="position: absolute; inset: 0; background: oklch(0.10 0.03 288 / 0.96); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; z-index: 4;">
+            <span style="font-size: 11px; font-weight: 800; letter-spacing: 1px; color: oklch(0.62 0.04 290); text-transform: uppercase;">Advertisement · family-safe</span>
+            <div style="width: 280px; height: 150px; border-radius: 12px; border: 1.5px dashed oklch(0.50 0.06 290 / 0.8); display: flex; align-items: center; justify-content: center; font-family: ui-monospace, monospace; font-size: 12px; color: oklch(0.62 0.04 290);">[ pre-roll video ad ]</div>
+            <div style="font-size: 14px; color: #fffc; font-weight: 700;">Your game starts in {{ adLeft }}s</div>
+            <button onClick="{{ skipAd }}" style="font-family: 'Fredoka'; font-weight: 600; font-size: 14px; padding: 9px 20px; border-radius: 11px; border: 1px solid oklch(0.45 0.05 290); background: oklch(0.24 0.03 288); color: #fff; cursor: pointer;">Skip ad ⏭</button>
+          </div>
+          </sc-if>
+        </div>
+        <!-- player controls -->
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 14px;">
+          <div style="flex: 1;">
+            <h1 style="font-family: 'Fredoka'; font-weight: 700; font-size: 26px; margin: 0;">{{ current.title }}</h1>
+            <div style="font-size: 14px; color: oklch(0.74 0.03 285); margin-top: 3px;">by <strong style="color: oklch(0.82 0.17 195);">{{ current.creator }}</strong> · ⭐ {{ current.rating }} · ▶ {{ current.plays }} plays</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 12px; border: 1px solid oklch(0.40 0.05 290); background: oklch(0.22 0.03 288);">
+            <button onClick="{{ toggleMute }}" title="Mute / unmute" style="background: none; border: none; cursor: pointer; font-size: 17px; line-height: 1;">{{ soundIcon }}</button>
+            <input type="range" min="0" max="1" step="0.05" value="{{ vol }}" onInput="{{ setVol }}" style="width: 80px; accent-color: oklch(0.70 0.25 350);">
+          </div>
+          <button style="font-family: 'Fredoka'; font-weight: 600; font-size: 14px; padding: 11px 18px; border-radius: 12px; border: 1px solid oklch(0.40 0.05 290); background: oklch(0.22 0.03 288); color: #fff; cursor: pointer;">♥ Like</button>
+          <button style="font-family: 'Fredoka'; font-weight: 600; font-size: 14px; padding: 11px 18px; border-radius: 12px; border: 1px solid oklch(0.40 0.05 290); background: oklch(0.22 0.03 288); color: #fff; cursor: pointer;">⛶ Fullscreen</button>
+          <button style="font-family: 'Fredoka'; font-weight: 600; font-size: 14px; padding: 11px 18px; border-radius: 12px; border: none; background: linear-gradient(96deg, oklch(0.82 0.17 195), oklch(0.66 0.26 300)); color: #fff; cursor: pointer;">↗ Share</button>
+        </div>
+        <p style="font-size: 15px; line-height: 1.6; color: oklch(0.80 0.03 285); margin: 16px 0 0; max-width: 640px;">{{ current.desc }}</p>
+        <div style="display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; color: oklch(0.64 0.04 290);">
+          <span>🎮 Move with your mouse or the ← → keys — catch the stars, dodge the bombs! This is a playable demo; an uploaded game runs its own Scratch project right here.</span>
+        </div>
+
+        <!-- related -->
+        <h2 style="font-family: 'Fredoka'; font-weight: 700; font-size: 21px; margin: 30px 0 13px;">More to play</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px;">
+          <sc-for list="{{ related }}" as="g" hint-placeholder-count="4">
+            <div onClick="{{ g.open }}" style="border-radius: 14px; overflow: hidden; cursor: pointer; background: oklch(0.19 0.03 288 / 0.8); border: 1px solid oklch(0.36 0.05 290 / 0.5);" style-hover="transform: translateY(-3px);">
+              <div style="height: 92px; background: {{ g.cover }};"></div>
+              <div style="padding: 9px 11px;"><div style="font-family: 'Fredoka'; font-weight: 600; font-size: 14px; color: #fff;">{{ g.title }}</div></div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <!-- sidebar ads -->
+      <aside style="display: flex; flex-direction: column; gap: 16px; flex: 1 1 280px; max-width: 340px;">
+        <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; height: 300px; border-radius: 14px; border: 1.5px dashed oklch(0.50 0.06 290 / 0.7); background: oklch(0.18 0.03 288 / 0.5); position: relative;">
+          <span style="position: absolute; top: 8px; left: 10px; font-size: 9px; font-weight: 800; letter-spacing: 1px; color: oklch(0.60 0.04 290); text-transform: uppercase;">Ad · family-safe</span>
+          <span style="font-family: ui-monospace, monospace; font-size: 11px; color: oklch(0.62 0.04 290);">[ 300 × 250 ]</span>
+        </div>
+        <div style="border-radius: 14px; padding: 16px; background: oklch(0.19 0.03 288 / 0.8); border: 1px solid oklch(0.36 0.05 290 / 0.5);">
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+            <div style="width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(140deg, oklch(0.66 0.26 300), oklch(0.70 0.25 350)); display: flex; align-items: center; justify-content: center; font-family: 'Fredoka'; font-weight: 700; color: #fff;">{{ current.creatorInitial }}</div>
+            <div><div style="font-family: 'Fredoka'; font-weight: 600; font-size: 15px;">{{ current.creator }}</div><div style="font-size: 12px; color: oklch(0.66 0.04 290);">Creator</div></div>
+          </div>
+          <button onClick="{{ goProfile }}" style="width: 100%; font-family: 'Fredoka'; font-weight: 600; font-size: 14px; padding: 9px; border-radius: 10px; border: 1px solid oklch(0.40 0.05 290); background: oklch(0.24 0.03 288); color: #fff; cursor: pointer;">View profile</button>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; height: 250px; border-radius: 14px; border: 1.5px dashed oklch(0.50 0.06 290 / 0.7); background: oklch(0.18 0.03 288 / 0.5); position: relative;">
+          <span style="position: absolute; top: 8px; left: 10px; font-size: 9px; font-weight: 800; letter-spacing: 1px; color: oklch(0.60 0.04 290); text-transform: uppercase;">Ad · family-safe</span>
+          <span style="font-family: ui-monospace, monospace; font-size: 11px; color: oklch(0.62 0.04 290);">[ 300 × 250 ]</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ============ UPLOAD ============ -->
+  <sc-if value="{{ isUpload }}" hint-placeholder-val="{{ true }}">
+  <div style="max-width: 640px; margin: 0 auto; padding-top: 30px; animation: nl-up .4s ease both;">
+    <div style="text-align: center; margin-bottom: 26px;">
+      <div style="width: 72px; height: 76px; margin: 0 auto 10px;"><dc-import name="NeiloMascot" size="72" hint-size="72px,76px"></dc-import></div>
+      <h1 style="font-family: 'Fredoka'; font-weight: 700; font-size: 32px; margin: 0;">Share your Scratch game</h1>
+      <p style="color: oklch(0.76 0.03 285); margin: 6px 0 0;">Just paste your Scratch link — we do the rest. Takes about a minute. 🚀</p>
+    </div>
+    <!-- stepper -->
+    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 26px; justify-content: center;">
+      <sc-for list="{{ uploadSteps }}" as="s" hint-placeholder-count="3">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <div style="width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Fredoka'; font-weight: 700; font-size: 14px; background: {{ s.bg }}; color: {{ s.color }};">{{ s.n }}</div>
+          <span style="font-family: 'Fredoka'; font-weight: 500; font-size: 14px; color: {{ s.labelColor }};">{{ s.label }}</span>
+          <sc-if value="{{ s.line }}" hint-placeholder-val="{{ true }}"><div style="width: 26px; height: 2px; background: oklch(0.36 0.05 290);"></div></sc-if>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="background: oklch(0.19 0.03 288 / 0.8); border: 1px solid oklch(0.38 0.05 290 / 0.6); border-radius: 20px; padding: 30px;">
+      <!-- step 1 -->
+      <sc-if value="{{ isUStep1 }}" hint-placeholder-val="{{ true }}">
+      <div>
+        <label style="display: block; font-family: 'Fredoka'; font-weight: 600; font-size: 17px; margin-bottom: 8px;">Paste your Scratch project link</label>
+        <input value="{{ scratchLink }}" onInput="{{ setScratchLink }}" placeholder="https://scratch.mit.edu/projects/123456789/" style="width: 100%; font-family: 'Nunito'; font-size: 15px; font-weight: 600; padding: 14px 16px; border-radius: 13px; border: 1px solid oklch(0.42 0.05 290); background: oklch(0.14 0.03 288); color: #fff; outline: none;">
+        <p style="font-size: 13px; color: oklch(0.66 0.04 290); margin: 10px 0 0; line-height: 1.5;">Open your project on Scratch, press <strong style="color:#fff;">Share</strong>, then copy the page link from your browser. That's it!</p>
+        <div style="display: flex; align-items: center; gap: 10px; margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: oklch(0.82 0.17 195 / 0.1); border: 1px solid oklch(0.82 0.17 195 / 0.3);">
+          <span style="font-size: 20px;">🔒</span>
+          <span style="font-size: 13px; color: oklch(0.86 0.06 200);">A parent or teacher approves every game before it goes live. Always safe.</span>
+        </div>
+        <button onClick="{{ nextStep }}" style="width: 100%; margin-top: 20px; font-family: 'Fredoka'; font-weight: 600; font-size: 17px; padding: 14px; border-radius: 13px; border: none; cursor: pointer; color: #fff; background: linear-gradient(96deg, oklch(0.66 0.26 300), oklch(0.70 0.25 350));">Next: add details →</button>
+      </div>
+      </sc-if>
+      <!-- step 2 -->
+      <sc-if value="{{ isUStep2 }}" hint-placeholder-val="{{ true }}">
+      <div>
+        <label style="display: block; font-family: 'Fredoka'; font-weight: 600; font-size: 15px; margin-bottom: 6px;">Game title</label>
+        <input placeholder="My Awesome Game" style="width: 100%; font-family: 'Nunito'; font-size: 15px; font-weight: 600; padding: 12px 14px; border-radius: 12px; border: 1px solid oklch(0.42 0.05 290); background: oklch(0.14 0.03 288); color: #fff; outline: none; margin-bottom: 16px;">
+        <label style="display: block; font-family: 'Fredoka'; font-weight: 600; font-size: 15px; margin-bottom: 8px;">Category</label>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;">
+          <sc-for list="{{ uploadCats }}" as="c" hint-placeholder-count="6">
+            <span style="font-family: 'Fredoka'; font-weight: 500; font-size: 13px; padding: 7px 14px; border-radius: 999px; border: 1px solid {{ c.color }}; color: {{ c.color }}; cursor: pointer; background: oklch(0.16 0.03 288);">{{ c.name }}</span>
+          </sc-for>
+        </div>
+        <label style="display: block; font-family: 'Fredoka'; font-weight: 600; font-size: 15px; margin-bottom: 6px;">Short description</label>
+        <textarea placeholder="What's your game about? How do you play?" style="width: 100%; min-height: 80px; resize: vertical; font-family: 'Nunito'; font-size: 14px; font-weight: 600; padding: 12px 14px; border-radius: 12px; border: 1px solid oklch(0.42 0.05 290); background: oklch(0.14 0.03 288); color: #fff; outline: none; margin-bottom: 16px;"></textarea>
+        <label style="display: block; font-family: 'Fredoka'; font-weight: 600; font-size: 15px; margin-bottom: 8px;">Cover image</label>
+        <div style="display: flex; align-items: center; justify-content: center; height: 96px; border-radius: 12px; border: 1.5px dashed oklch(0.46 0.06 290); background: oklch(0.14 0.03 288); color: oklch(0.66 0.04 290); font-size: 13px; cursor: pointer;">📷 Drag a screenshot here, or use your game's Scratch thumbnail</div>
+        <div style="display: flex; gap: 12px; margin-top: 22px;">
+          <button onClick="{{ prevStep }}" style="font-family: 'Fredoka'; font-weight: 600; font-size: 16px; padding: 13px 22px; border-radius: 12px; border: 1px solid oklch(0.40 0.05 290); background: oklch(0.22 0.03 288); color: #fff; cursor: pointer;">← Back</button>
+          <button onClick="{{ nextStep }}" style="flex: 1; font-family: 'Fredoka'; font-weight: 600; font-size: 16px; padding: 13px; border-radius: 12px; border: none; cursor: pointer; color: #fff; background: linear-gradient(96deg, oklch(0.66 0.26 300), oklch(0.70 0.25 350));">Publish my game 🎉</button>
+        </div>
+      </div>
+      </sc-if>
+      <!-- step 3 -->
+      <sc-if value="{{ isUStep3 }}" hint-placeholder-val="{{ true }}">
+      <div style="text-align: center; padding: 14px 0;">
+        <div style="font-size: 56px; margin-bottom: 8px;">🎉</div>
+        <h2 style="font-family: 'Fredoka'; font-weight: 700; font-size: 26px; margin: 0 0 6px;">Your game is live!</h2>
+        <p style="color: oklch(0.78 0.03 285); margin: 0 0 22px;">It's now playable at <strong style="color: oklch(0.82 0.17 195);">neilo.me/my-awesome-game</strong></p>
+        <div style="display: flex; gap: 8px; justify-content: center; margin-bottom: 22px;">
+          <span style="font-size: 13px; font-weight: 700; padding: 9px 15px; border-radius: 11px; background: oklch(0.24 0.05 250); color: oklch(0.82 0.12 250); cursor: pointer;">Share to class</span>
+          <span style="font-size: 13px; font-weight: 700; padding: 9px 15px; border-radius: 11px; background: oklch(0.24 0.05 145); color: oklch(0.82 0.14 145); cursor: pointer;">Copy link</span>
+          <span style="font-size: 13px; font-weight: 700; padding: 9px 15px; border-radius: 11px; background: oklch(0.24 0.05 25); color: oklch(0.82 0.14 30); cursor: pointer;">Get embed code</span>
+        </div>
+        <div style="display: flex; gap: 12px; justify-content: center;">
+          <button onClick="{{ resetUpload }}" style="font-family: 'Fredoka'; font-weight: 600; font-size: 15px; padding: 12px 20px; border-radius: 12px; border: 1px solid oklch(0.40 0.05 290); background: oklch(0.22 0.03 288); color: #fff; cursor: pointer;">Upload another</button>
+          <button onClick="{{ goProfile }}" style="font-family: 'Fredoka'; font-weight: 600; font-size: 15px; padding: 12px 20px; border-radius: 12px; border: none; cursor: pointer; color: #fff; background: linear-gradient(96deg, oklch(0.66 0.26 300), oklch(0.70 0.25 350));">View my profile →</button>
+        </div>
+      </div>
+      </sc-if>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ============ PROFILE ============ -->
+  <sc-if value="{{ isProfile }}" hint-placeholder-val="{{ true }}">
+  <div style="padding-top: 26px; animation: nl-up .4s ease both;">
+    <div style="display: flex; align-items: center; gap: 22px; padding: 28px; border-radius: 22px; background: linear-gradient(110deg, oklch(0.66 0.26 300 / 0.22), oklch(0.70 0.25 350 / 0.14)); border: 1px solid oklch(0.42 0.05 290 / 0.5); margin-bottom: 26px;">
+      <div style="width: 92px; height: 92px; border-radius: 50%; flex-shrink: 0; background: linear-gradient(140deg, oklch(0.66 0.26 300), oklch(0.70 0.25 350)); display: flex; align-items: center; justify-content: center; font-family: 'Fredoka'; font-weight: 700; color: #fff; font-size: 40px; border: 3px solid oklch(0.85 0.20 125 / 0.7);">N</div>
+      <div style="flex: 1;">
+        <div style="display: flex; align-items: center; gap: 10px;"><h1 style="font-family: 'Fredoka'; font-weight: 700; font-size: 30px; margin: 0;">Neil</h1><span style="font-size: 12px; font-weight: 800; color: #14101f; background: oklch(0.85 0.20 125); padding: 4px 11px; border-radius: 999px;">⭐ TOP CREATOR · AGE 8</span></div>
+        <p style="color: oklch(0.80 0.03 285); margin: 6px 0 0; max-width: 460px;">Hi, I'm Neil — 8, from Dubai, and 100% powered by snacks and game ideas. I build games in Scratch, chat to AI like it's my buddy, and answer to two very fluffy bosses: my cats Bolivar &amp; Bolivia. Wanna be friends? 🎮🐱</p>
+        <div style="display: flex; gap: 24px; margin-top: 14px;">
+          <div><span style="font-family: 'Fredoka'; font-weight: 700; font-size: 20px;">{{ neil.gameCount }}</span> <span style="font-size: 13px; color: oklch(0.66 0.04 290);">games</span></div>
+          <div><span style="font-family: 'Fredoka'; font-weight: 700; font-size: 20px; color: oklch(0.85 0.20 125);">{{ neil.totalPlays }}</span> <span style="font-size: 13px; color: oklch(0.66 0.04 290);">total plays</span></div>
+          <div><span style="font-family: 'Fredoka'; font-weight: 700; font-size: 20px; color: oklch(0.70 0.25 350);">2.1k</span> <span style="font-size: 13px; color: oklch(0.66 0.04 290);">followers</span></div>
+        </div>
+      </div>
+      <button style="font-family: 'Fredoka'; font-weight: 600; font-size: 15px; padding: 12px 24px; border-radius: 13px; border: none; cursor: pointer; color: #fff; background: linear-gradient(96deg, oklch(0.66 0.26 300), oklch(0.70 0.25 350));">＋ Follow</button>
+    </div>
+    <h2 style="font-family: 'Fredoka'; font-weight: 700; font-size: 22px; margin: 0 0 14px;">Neil's games</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px;">
+      <sc-for list="{{ neil.games }}" as="g" hint-placeholder-count="5">
+        <div onClick="{{ g.open }}" style="border-radius: 16px; overflow: hidden; cursor: pointer; background: oklch(0.19 0.03 288 / 0.8); border: 1px solid oklch(0.36 0.05 290 / 0.5);" style-hover="transform: translateY(-4px); box-shadow: 0 14px 34px oklch(0.10 0.04 290 / 0.6);">
+          <div style="height: 132px; background: {{ g.cover }}; position: relative; display: flex; align-items: flex-end; padding: 10px;">
+            <div style="position: absolute; inset: 0; background: radial-gradient(110% 80% at 70% 15%, #fff3, transparent 50%);"></div>
+            <span style="position: relative; font-size: 11px; font-weight: 800; color: #fff; background: #0007; padding: 4px 9px; border-radius: 999px;">{{ g.cat }}</span>
+          </div>
+          <div style="padding: 11px 13px 13px;">
+            <div style="font-family: 'Fredoka'; font-weight: 600; font-size: 16px; color: #fff;">{{ g.title }}</div>
+            <div style="font-size: 12.5px; color: oklch(0.85 0.20 125); font-weight: 700; margin-top: 6px;">▶ {{ g.plays }} plays</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ============ ABOUT ============ -->
+  <sc-if value="{{ isAbout }}" hint-placeholder-val="{{ true }}">
+  <div style="padding-top: 30px; animation: nl-up .4s ease both;">
+    <div style="text-align: center; max-width: 680px; margin: 0 auto 40px;">
+      <div style="width: 80px; height: 84px; margin: 0 auto 12px;"><dc-import name="NeiloMascot" size="80" hint-size="80px,84px"></dc-import></div>
+      <h1 style="font-family: 'Fredoka'; font-weight: 700; font-size: clamp(28px, 6vw, 40px); margin: 0 0 12px; letter-spacing: -1px;">A safe place for kids to play & create</h1>
+      <p style="font-size: 18px; line-height: 1.6; color: oklch(0.80 0.03 285);">neilo.me started as one 8-year-old game lover's big idea — and grew into a friendly arcade where any kid can publish their creations and the whole world can play, for free. It's for <strong style="color:#fff;">everyone</strong> — from the Silent Generation to Gen Beta. 💜</p>
+    </div>
+    <div style="display: flex; gap: 22px; align-items: center; flex-wrap: wrap; padding: 28px; border-radius: 22px; background: linear-gradient(110deg, oklch(0.66 0.26 300 / 0.18), oklch(0.70 0.25 350 / 0.12)); border: 1px solid oklch(0.42 0.05 290 / 0.5); margin-bottom: 30px;">
+      <div style="flex: 0 0 auto;"><dc-import name="NeiloMascot" size="120" hint-size="120px,128px"></dc-import></div>
+      <div style="flex: 1 1 300px; min-width: 0;">
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;"><h2 style="font-family: 'Fredoka'; font-weight: 700; font-size: 26px; margin: 0;">Meet Neil 👋</h2><span style="font-size: 12px; font-weight: 800; color: #14101f; background: oklch(0.85 0.20 125); padding: 4px 11px; border-radius: 999px;">FOUNDER · AGE 8 · DUBAI</span></div>
+        <p style="font-size: 15.5px; line-height: 1.7; color: oklch(0.84 0.03 285); margin: 12px 0 0;">Hi, I'm Neil! I'm 8 years old and I live in Dubai, where I go to GEMS Wellington International School. When I'm not in class, I'm making games in Scratch. I love coding, artificial intelligence, and pretty much anything new I can build or explore. I also love my two cats, <strong style="color:#fff;">Bolivar</strong> and <strong style="color:#fff;">Bolivia</strong> — they're the real bosses around here. 🐱 I'm a fun-loving, caring Gen Alpha kid who loves making new friends.</p>
+        <p style="font-size: 15.5px; line-height: 1.7; color: oklch(0.84 0.03 285); margin: 12px 0 0;">I built neilo.me so my friends, family, and kids and teenagers everywhere — and their families — can play and explore games together. Other kids can upload their games too, so the whole world gets to play. I'm so excited to share this with all of us. With lots of love, <strong style="color:#fff;">Neil</strong> 💜</p>
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 40px;">
+      <sc-for list="{{ safety }}" as="s" hint-placeholder-count="3">
+        <div style="padding: 24px; border-radius: 18px; background: oklch(0.19 0.03 288 / 0.8); border: 1px solid oklch(0.36 0.05 290 / 0.5);">
+          <div style="font-size: 30px; margin-bottom: 10px;">{{ s.icon }}</div>
+          <h3 style="font-family: 'Fredoka'; font-weight: 600; font-size: 18px; margin: 0 0 6px;">{{ s.title }}</h3>
+          <p style="font-size: 14px; line-height: 1.55; color: oklch(0.76 0.03 285); margin: 0;">{{ s.body }}</p>
+        </div>
+      </sc-for>
+    </div>
+    <div style="padding: 30px; border-radius: 20px; background: linear-gradient(110deg, oklch(0.66 0.26 300 / 0.18), oklch(0.80 0.16 200 / 0.12)); border: 1px solid oklch(0.42 0.05 290 / 0.5); text-align: center;">
+      <h2 style="font-family: 'Fredoka'; font-weight: 700; font-size: 26px; margin: 0 0 8px;">For parents & teachers</h2>
+      <p style="font-size: 15px; color: oklch(0.80 0.03 285); max-width: 560px; margin: 0 auto 18px; line-height: 1.6;">Every game is human-reviewed before going live. No chat with strangers, no personal data collected from children, and ads are limited to vetted family-safe networks. Questions? <strong style="color:#fff;">hello@neilo.me</strong></p>
+      <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+        <button onClick="{{ goParent }}" style="font-family: 'Fredoka'; font-weight: 600; font-size: 15px; padding: 12px 24px; border-radius: 13px; border: none; cursor: pointer; color: #fff; background: linear-gradient(96deg, oklch(0.66 0.26 300), oklch(0.70 0.25 350));">Open parent dashboard →</button>
+        <button onClick="{{ goToolkit }}" style="font-family: 'Fredoka'; font-weight: 600; font-size: 15px; padding: 12px 24px; border-radius: 13px; border: 1px solid oklch(0.45 0.05 290); background: oklch(0.22 0.03 288); color: #fff; cursor: pointer;">Growth &amp; safety toolkit</button>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ============ GROWTH KIT ============ -->
+  <sc-if value="{{ isToolkit }}" hint-placeholder-val="{{ true }}">
+  <div style="padding-top: 30px; animation: nl-up .4s ease both;">
+    <h1 style="font-family: 'Fredoka'; font-weight: 700; font-size: clamp(26px, 5vw, 36px); margin: 0 0 6px; letter-spacing: -1px;">🚀 Growth Kit</h1>
+    <p style="color: oklch(0.78 0.03 285); margin: 0 0 28px; max-width: 620px;">Everything baked into neilo.me to get found, get shared, and earn revenue — the SEO tags, marketing tools and ad slots that come with the site.</p>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px;">
+      <sc-for list="{{ kit }}" as="k" hint-placeholder-count="6">
+        <div style="padding: 22px; border-radius: 18px; background: oklch(0.19 0.03 288 / 0.8); border: 1px solid oklch(0.36 0.05 290 / 0.5);">
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
+            <div style="width: 38px; height: 38px; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-size: 19px; background: {{ k.tint }};">{{ k.icon }}</div>
+            <h3 style="font-family: 'Fredoka'; font-weight: 700; font-size: 19px; margin: 0;">{{ k.title }}</h3>
+          </div>
+          <ul style="margin: 0; padding-left: 18px; color: oklch(0.80 0.03 285); font-size: 14px; line-height: 1.7;">
+            <sc-for list="{{ k.items }}" as="it" hint-placeholder-count="4">
+              <li>{{ it }}</li>
+            </sc-for>
+          </ul>
+        </div>
+      </sc-for>
+    </div>
+
+    <!-- meta tag sample -->
+    <div style="margin-top: 22px; padding: 22px; border-radius: 18px; background: #07060f; border: 1px solid oklch(0.36 0.05 290 / 0.6);">
+      <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;"><span style="font-size: 18px;">🏷️</span><h3 style="font-family: 'Fredoka'; font-weight: 700; font-size: 18px; margin: 0;">SEO meta tags (already live on every page)</h3></div>
+      <pre style="margin: 0; font-family: ui-monospace, monospace; font-size: 12.5px; line-height: 1.7; color: oklch(0.82 0.10 200); white-space: pre-wrap; word-break: break-word;">{{ metaSnippet }}</pre>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ============ CONTACT ============ -->
+  <sc-if value="{{ isContact }}" hint-placeholder-val="{{ true }}">
+  <div style="padding-top: 30px; animation: nl-up .4s ease both;">
+    <div style="text-align: center; max-width: 640px; margin: 0 auto 30px;">
+      <h1 style="font-family: 'Fredoka'; font-weight: 700; font-size: clamp(28px, 6vw, 40px); margin: 0 0 10px; letter-spacing: -1px;">Let's talk 👋</h1>
+      <p style="font-size: 18px; line-height: 1.6; color: oklch(0.80 0.03 285);">Want to advertise, partner, or just say hi? We'd love to hear from you. We usually reply within a day.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; align-items: start;">
+      <!-- form -->
+      <div style="background: oklch(0.19 0.03 288 / 0.8); border: 1px solid oklch(0.38 0.05 290 / 0.6); border-radius: 20px; padding: 30px;">
+        <sc-if value="{{ contactSent }}" hint-placeholder-val="{{ false }}">
+        <div style="text-align: center; padding: 30px 0;">
+          <div style="width: 80px; height: 84px; margin: 0 auto 12px;"><dc-import name="NeiloMascot" size="80" hint-size="80px,84px"></dc-import></div>
+          <h2 style="font-family: 'Fredoka'; font-weight: 700; font-size: 26px; margin: 0 0 6px;">Message sent! 🎉</h2>
+          <p style="color: oklch(0.78 0.03 285); margin: 0;">Thanks for reaching out — Neo will make sure we get back to you soon.</p>
+        </div>
+        </sc-if>
+        <sc-if value="{{ formOpen }}" hint-placeholder-val="{{ true }}">
+        <div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px;">
+            <div><label style="display: block; font-family: 'Fredoka'; font-weight: 600; font-size: 14px; margin-bottom: 6px;">Your name</label><input placeholder="Jamie" style="width: 100%; font-family: 'Nunito'; font-size: 15px; font-weight: 600; padding: 12px 14px; border-radius: 12px; border: 1px solid oklch(0.42 0.05 290); background: oklch(0.14 0.03 288); color: #fff; outline: none;"></div>
+            <div><label style="display: block; font-family: 'Fredoka'; font-weight: 600; font-size: 14px; margin-bottom: 6px;">Email</label><input placeholder="you@email.com" style="width: 100%; font-family: 'Nunito'; font-size: 15px; font-weight: 600; padding: 12px 14px; border-radius: 12px; border: 1px solid oklch(0.42 0.05 290); background: oklch(0.14 0.03 288); color: #fff; outline: none;"></div>
+          </div>
+          <label style="display: block; font-family: 'Fredoka'; font-weight: 600; font-size: 14px; margin-bottom: 6px;">I'm reaching out about…</label>
+          <select style="width: 100%; font-family: 'Nunito'; font-size: 15px; font-weight: 600; padding: 12px 14px; border-radius: 12px; border: 1px solid oklch(0.42 0.05 290); background: oklch(0.14 0.03 288); color: #fff; outline: none; margin-bottom: 14px;"><option>Advertising & sponsorship</option><option>Partnership (school / brand)</option><option>Support or safety</option><option>Press & media</option><option>Something else</option></select>
+          <label style="display: block; font-family: 'Fredoka'; font-weight: 600; font-size: 14px; margin-bottom: 6px;">Message</label>
+          <textarea placeholder="Tell us a bit more…" style="width: 100%; min-height: 110px; resize: vertical; font-family: 'Nunito'; font-size: 14px; font-weight: 600; padding: 12px 14px; border-radius: 12px; border: 1px solid oklch(0.42 0.05 290); background: oklch(0.14 0.03 288); color: #fff; outline: none; margin-bottom: 18px;"></textarea>
+          <button onClick="{{ submitContact }}" style="width: 100%; font-family: 'Fredoka'; font-weight: 600; font-size: 17px; padding: 14px; border-radius: 13px; border: none; cursor: pointer; color: #fff; background: linear-gradient(96deg, oklch(0.66 0.26 300), oklch(0.70 0.25 350)); box-shadow: 0 8px 24px oklch(0.66 0.26 300 / 0.4);">Send message →</button>
+        </div>
+        </sc-if>
+      </div>
+      <!-- reasons + advertise highlight -->
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <div style="padding: 22px; border-radius: 18px; background: linear-gradient(120deg, oklch(0.70 0.25 350 / 0.22), oklch(0.66 0.26 300 / 0.14)); border: 1px solid oklch(0.70 0.25 350 / 0.4);">
+          <div style="font-family: 'Fredoka'; font-weight: 700; font-size: 19px; margin-bottom: 4px;">📣 Advertise on neilo.me</div>
+          <p style="font-size: 13.5px; color: oklch(0.82 0.03 285); line-height: 1.55; margin: 0 0 14px;">Family-safe, high-engagement inventory — powered by global ad platforms (Google, Meta, LinkedIn) plus direct sponsorships.</p>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div style="background: oklch(0.14 0.03 288 / 0.6); border-radius: 11px; padding: 12px;"><div style="font-family: 'Fredoka'; font-weight: 700; font-size: 20px; color: oklch(0.82 0.17 195);">1.24M</div><div style="font-size: 12px; color: oklch(0.68 0.04 290);">plays / month</div></div>
+            <div style="background: oklch(0.14 0.03 288 / 0.6); border-radius: 11px; padding: 12px;"><div style="font-family: 'Fredoka'; font-weight: 700; font-size: 20px; color: oklch(0.85 0.20 125);">6m 40s</div><div style="font-size: 12px; color: oklch(0.68 0.04 290);">avg. session</div></div>
+            <div style="background: oklch(0.14 0.03 288 / 0.6); border-radius: 11px; padding: 12px;"><div style="font-family: 'Fredoka'; font-weight: 700; font-size: 20px; color: oklch(0.70 0.25 350);">68%</div><div style="font-size: 12px; color: oklch(0.68 0.04 290);">return weekly</div></div>
+            <div style="background: oklch(0.14 0.03 288 / 0.6); border-radius: 11px; padding: 12px;"><div style="font-family: 'Fredoka'; font-weight: 700; font-size: 20px; color: oklch(0.80 0.16 55);">Ages 6–12</div><div style="font-size: 12px; color: oklch(0.68 0.04 290);">+ parents</div></div>
+          </div>
+          <button style="width: 100%; margin-top: 14px; font-family: 'Fredoka'; font-weight: 600; font-size: 14px; padding: 11px; border-radius: 11px; border: none; cursor: pointer; color: #14101f; background: oklch(0.85 0.20 125);">Download media kit ↓</button>
+        </div>
+        <sc-for list="{{ contactReasons }}" as="r" hint-placeholder-count="4">
+          <div style="display: flex; gap: 12px; align-items: flex-start; padding: 16px; border-radius: 14px; background: oklch(0.19 0.03 288 / 0.8); border: 1px solid oklch(0.36 0.05 290 / 0.5);">
+            <div style="width: 38px; height: 38px; flex-shrink: 0; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-size: 19px; background: {{ r.tint }};">{{ r.icon }}</div>
+            <div><div style="font-family: 'Fredoka'; font-weight: 600; font-size: 15px;">{{ r.title }}</div><div style="font-size: 13px; color: oklch(0.74 0.03 285); line-height: 1.5; margin-top: 2px;">{{ r.body }}</div></div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ============ ADMIN LOGIN ============ -->
+  <sc-if value="{{ isAdminLogin }}" hint-placeholder-val="{{ false }}">
+  <div style="max-width: 420px; margin: 0 auto; padding-top: 60px; animation: nl-up .4s ease both;">
+    <div style="background: oklch(0.19 0.03 288 / 0.85); border: 1px solid oklch(0.38 0.05 290 / 0.6); border-radius: 22px; padding: 36px 32px; text-align: center;">
+      <div style="width: 72px; height: 76px; margin: 0 auto 8px;"><dc-import name="NeiloMascot" size="72" hint-size="72px,76px"></dc-import></div>
+      <h1 style="font-family: 'Fredoka'; font-weight: 700; font-size: 26px; margin: 0 0 4px;">Admin sign in</h1>
+      <p style="font-size: 14px; color: oklch(0.72 0.04 290); margin: 0 0 22px;">Approve games & view your dashboard</p>
+      <label style="display: block; text-align: left; font-family: 'Fredoka'; font-weight: 600; font-size: 13px; margin-bottom: 6px; color: oklch(0.80 0.03 285);">Email</label>
+      <input value="{{ adminEmail }}" onInput="{{ setAdminEmail }}" placeholder="you@neilo.me" style="width: 100%; font-family: 'Nunito'; font-size: 15px; font-weight: 600; padding: 12px 14px; border-radius: 12px; border: 1px solid oklch(0.42 0.05 290); background: oklch(0.14 0.03 288); color: #fff; outline: none; margin-bottom: 14px;">
+      <label style="display: block; text-align: left; font-family: 'Fredoka'; font-weight: 600; font-size: 13px; margin-bottom: 6px; color: oklch(0.80 0.03 285);">Password</label>
+      <input value="{{ adminPass }}" onInput="{{ setAdminPass }}" type="password" placeholder="••••••••" style="width: 100%; font-family: 'Nunito'; font-size: 15px; font-weight: 600; padding: 12px 14px; border-radius: 12px; border: 1px solid oklch(0.42 0.05 290); background: oklch(0.14 0.03 288); color: #fff; outline: none; margin-bottom: 18px;">
+      <button onClick="{{ adminLogin }}" style="width: 100%; font-family: 'Fredoka'; font-weight: 600; font-size: 16px; padding: 13px; border-radius: 12px; border: none; cursor: pointer; color: #fff; background: linear-gradient(96deg, oklch(0.66 0.26 300), oklch(0.70 0.25 350)); box-shadow: 0 8px 24px oklch(0.66 0.26 300 / 0.4);">Sign in 🔐</button>
+      <sc-if value="{{ hasAdminError }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: oklch(0.30 0.12 25 / 0.4); border: 1px solid oklch(0.55 0.18 25 / 0.5); color: oklch(0.86 0.12 30); font-size: 13px; font-weight: 600;">{{ adminError }}</div>
+      </sc-if>
+      <div style="margin-top: 14px; padding: 12px; border-radius: 11px; background: oklch(0.16 0.03 288); border: 1px solid oklch(0.34 0.05 290); text-align: left;">
+        <div style="font-size: 11px; font-weight: 800; letter-spacing: 1px; color: oklch(0.60 0.04 290); text-transform: uppercase; margin-bottom: 6px;">Demo logins</div>
+        <div style="font-family: ui-monospace, monospace; font-size: 12px; color: oklch(0.80 0.07 200); line-height: 1.8;">admin@neilo.me · neilo2026 <span style="color: oklch(0.6 0.04 290);">(Owner)</span><br>maya@neilo.me · mod2026 <span style="color: oklch(0.6 0.04 290);">(Moderator)</span><br>parent@neilo.me · family2026 <span style="color: oklch(0.6 0.04 290);">(Parent → dashboard)</span></div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ============ ADMIN DASHBOARD ============ -->
+  <sc-if value="{{ isAdmin }}" hint-placeholder-val="{{ false }}">
+  <div style="padding-top: 26px; animation: nl-up .4s ease both;">
+    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px;">
+      <h1 style="font-family: 'Fredoka'; font-weight: 700; font-size: 30px; margin: 0;">Admin dashboard</h1>
+      <span style="font-size: 12px; font-weight: 800; color: oklch(0.85 0.20 125); background: oklch(0.85 0.20 125 / 0.15); padding: 5px 12px; border-radius: 999px; border: 1px solid oklch(0.85 0.20 125 / 0.35);">● LIVE</span>
+      <div style="margin-left: auto; display: flex; align-items: center; gap: 12px;">
+        <span style="font-size: 13px; color: oklch(0.70 0.04 290);">admin@neilo.me</span>
+        <button onClick="{{ adminLogout }}" style="font-family: 'Fredoka'; font-weight: 600; font-size: 13px; padding: 9px 16px; border-radius: 11px; border: 1px solid oklch(0.40 0.05 290); background: oklch(0.22 0.03 288); color: #fff; cursor: pointer;">Log out</button>
+      </div>
+    </div>
+    <!-- tabs -->
+    <div style="display: flex; gap: 4px; background: oklch(0.20 0.03 288 / 0.7); padding: 4px; border-radius: 12px; border: 1px solid oklch(0.34 0.05 290 / 0.5); width: fit-content; margin-bottom: 22px;">
+      <sc-for list="{{ adminTabs }}" as="t" hint-placeholder-count="3">
+        <button onClick="{{ t.onClick }}" style="font-family: 'Fredoka'; font-weight: 500; font-size: 14px; padding: 8px 18px; border-radius: 9px; border: none; cursor: pointer; background: {{ t.bg }}; color: {{ t.color }};">{{ t.label }}</button>
+      </sc-for>
+    </div>
+
+    <!-- OVERVIEW -->
+    <sc-if value="{{ isAdminOverview }}" hint-placeholder-val="{{ true }}">
+    <div>
+      <!-- KPIs -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; margin-bottom: 20px;">
+        <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+          <div style="padding: 20px; border-radius: 16px; background: oklch(0.19 0.03 288 / 0.8); border: 1px solid oklch(0.36 0.05 290 / 0.5);">
+            <div style="display: flex; align-items: center; justify-content: space-between;"><span style="font-size: 13px; color: oklch(0.70 0.04 290);">{{ k.label }}</span><span style="font-size: 18px;">{{ k.icon }}</span></div>
+            <div style="font-family: 'Fredoka'; font-weight: 700; font-size: 30px; margin: 8px 0 4px; color: {{ k.color }};">{{ k.value }}</div>
+            <div style="font-size: 12.5px; font-weight: 700; color: oklch(0.78 0.03 285);">{{ k.delta }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <!-- traffic + sources -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 20px;">
+        <div style="padding: 22px; border-radius: 18px; background: oklch(0.19 0.03 288 / 0.8); border: 1px solid oklch(0.36 0.05 290 / 0.5);">
+          <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 18px;"><h3 style="font-family: 'Fredoka'; font-weight: 700; font-size: 18px; margin: 0;">Plays this week</h3><span style="font-size: 13px; color: oklch(0.85 0.20 125); font-weight: 700;">▲ 18% vs last week</span></div>
+          <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; height: 180px;">
+            <sc-for list="{{ traffic }}" as="t" hint-placeholder-count="7">
+              <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; justify-content: flex-end;">
+                <span style="font-size: 11px; font-weight: 700; color: oklch(0.74 0.03 285);">{{ t.label }}</span>
+                <div style="width: 100%; border-radius: 8px 8px 3px 3px; background: linear-gradient(to top, oklch(0.66 0.26 300), oklch(0.80 0.16 200)); height: {{ t.h }}%;"></div>
+                <span style="font-size: 12px; color: oklch(0.62 0.04 290);">{{ t.d }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="padding: 22px; border-radius: 18px; background: oklch(0.19 0.03 288 / 0.8); border: 1px solid oklch(0.36 0.05 290 / 0.5);">
+          <h3 style="font-family: 'Fredoka'; font-weight: 700; font-size: 18px; margin: 0 0 16px;">Where players come from</h3>
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <sc-for list="{{ sources }}" as="s" hint-placeholder-count="5">
+              <div>
+                <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px;"><span style="color: oklch(0.82 0.03 285);">{{ s.name }}</span><span style="font-weight: 700; color: #fff;">{{ s.pct }}%</span></div>
+                <div style="height: 8px; border-radius: 8px; background: oklch(0.14 0.03 288);"><div style="height: 100%; border-radius: 8px; background: {{ s.color }}; width: {{ s.pct }}%;"></div></div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+      <!-- ad revenue by slot -->
+      <div style="padding: 22px; border-radius: 18px; background: linear-gradient(110deg, oklch(0.24 0.06 145 / 0.5), oklch(0.20 0.04 200 / 0.4)); border: 1px solid oklch(0.45 0.08 145 / 0.4);">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 16px;"><h3 style="font-family: 'Fredoka'; font-weight: 700; font-size: 18px; margin: 0;">💰 Ad revenue by slot</h3><span style="font-family: 'Fredoka'; font-weight: 700; font-size: 20px; color: oklch(0.88 0.18 145);">$7,440 / mo</span></div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px;">
+          <sc-for list="{{ adSlots }}" as="a" hint-placeholder-count="4">
+            <div style="background: oklch(0.14 0.03 288 / 0.55); border-radius: 13px; padding: 15px;">
+              <div style="font-size: 13px; color: oklch(0.80 0.03 285);">{{ a.name }}</div>
+              <div style="font-family: 'Fredoka'; font-weight: 700; font-size: 22px; color: #fff; margin: 4px 0 8px;">{{ a.rev }}</div>
+              <div style="height: 6px; border-radius: 6px; background: oklch(0.14 0.03 288);"><div style="height: 100%; border-radius: 6px; background: {{ a.color }}; width: {{ a.pct }}%;"></div></div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- APPROVALS -->
+    <sc-if value="{{ isAdminApprovals }}" hint-placeholder-val="{{ false }}">
+    <div>
+      <sc-if value="{{ hasPending }}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <sc-for list="{{ pending }}" as="p" hint-placeholder-count="5">
+          <div style="display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-radius: 16px; background: oklch(0.19 0.03 288 / 0.8); border: 1px solid oklch(0.36 0.05 290 / 0.5);">
+            <div style="width: 92px; height: 66px; flex-shrink: 0; border-radius: 11px; background: {{ p.cover }};"></div>
+            <div style="flex: 1; min-width: 0;">
+              <div style="display: flex; align-items: center; gap: 9px; flex-wrap: wrap;"><span style="font-family: 'Fredoka'; font-weight: 600; font-size: 17px;">{{ p.title }}</span><span style="font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; color: {{ p.catColor }}; border: 1px solid {{ p.catColor }};">{{ p.cat }}</span><span style="font-size: 11px; color: oklch(0.62 0.04 290);">Age: {{ p.age }}</span></div>
+              <div style="font-size: 13px; color: oklch(0.72 0.04 290); margin-top: 3px;">by {{ p.creator }} · submitted {{ p.when }}</div>
+              <div style="font-family: ui-monospace, monospace; font-size: 12px; color: oklch(0.66 0.10 200); margin-top: 3px;">{{ p.link }}</div>
+            </div>
+            <div style="display: flex; gap: 8px; flex-shrink: 0;">
+              <button onClick="{{ p.open }}" style="font-family: 'Fredoka'; font-weight: 600; font-size: 13px; padding: 9px 14px; border-radius: 10px; border: 1px solid oklch(0.40 0.05 290); background: oklch(0.22 0.03 288); color: #fff; cursor: pointer;">▶ Preview</button>
+              <button onClick="{{ p.reject }}" style="font-family: 'Fredoka'; font-weight: 600; font-size: 13px; padding: 9px 14px; border-radius: 10px; border: 1px solid oklch(0.55 0.18 25 / 0.6); background: oklch(0.30 0.10 25 / 0.4); color: oklch(0.86 0.12 30); cursor: pointer;">✕ Reject</button>
+              <button onClick="{{ p.approve }}" style="font-family: 'Fredoka'; font-weight: 600; font-size: 13px; padding: 9px 16px; border-radius: 10px; border: none; background: linear-gradient(96deg, oklch(0.80 0.18 140), oklch(0.82 0.17 160)); color: #0c1a10; cursor: pointer;">✓ Approve</button>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      </sc-if>
+      <sc-if value="{{ noPending }}" hint-placeholder-val="{{ false }}">
+      <div style="text-align: center; padding: 50px 0; border-radius: 18px; background: oklch(0.19 0.03 288 / 0.6); border: 1px solid oklch(0.36 0.05 290 / 0.5);">
+        <div style="width: 80px; height: 84px; margin: 0 auto 12px;"><dc-import name="NeiloMascot" size="80" hint-size="80px,84px"></dc-import></div>
+        <h3 style="font-family: 'Fredoka'; font-weight: 700; font-size: 22px; margin: 0 0 4px;">All caught up! 🎉</h3>
+        <p style="color: oklch(0.74 0.03 285); margin: 0;">No games waiting for review. Nice work.</p>
+      </div>
+      </sc-if>
+    </div>
+    </sc-if>
+
+    <!-- TOP GAMES -->
+    <sc-if value="{{ isAdminGames }}" hint-placeholder-val="{{ false }}">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+      <div style="padding: 22px; border-radius: 18px; background: oklch(0.19 0.03 288 / 0.8); border: 1px solid oklch(0.36 0.05 290 / 0.5);">
+        <h3 style="font-family: 'Fredoka'; font-weight: 700; font-size: 18px; margin: 0 0 18px;">Most played games</h3>
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <sc-for list="{{ topGames }}" as="g" hint-placeholder-count="7">
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 5px;"><span style="font-weight: 600; color: #fff;">{{ g.title }}</span><span style="font-weight: 700; color: oklch(0.85 0.20 125);">▶ {{ g.plays }}</span></div>
+              <div style="height: 10px; border-radius: 8px; background: oklch(0.14 0.03 288);"><div style="height: 100%; border-radius: 8px; background: {{ g.color }}; width: {{ g.w }}%;"></div></div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="padding: 22px; border-radius: 18px; background: oklch(0.19 0.03 288 / 0.8); border: 1px solid oklch(0.36 0.05 290 / 0.5);">
+        <h3 style="font-family: 'Fredoka'; font-weight: 700; font-size: 18px; margin: 0 0 18px;">Popular categories</h3>
+        <p style="font-size: 13px; color: oklch(0.70 0.04 290); margin: -10px 0 16px;">What kids play most — make more of these!</p>
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <sc-for list="{{ catBreak }}" as="c" hint-placeholder-count="6">
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 5px;"><span style="color: oklch(0.82 0.03 285);">{{ c.name }}</span><span style="font-weight: 700; color: #fff;">{{ c.pct }}%</span></div>
+              <div style="height: 10px; border-radius: 8px; background: oklch(0.14 0.03 288);"><div style="height: 100%; border-radius: 8px; background: {{ c.color }}; width: {{ c.pct }}%;"></div></div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- TEAM & ROLES -->
+    <sc-if value="{{ isAdminTeam }}" hint-placeholder-val="{{ false }}">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px;">
+      <div style="padding: 22px; border-radius: 18px; background: oklch(0.19 0.03 288 / 0.8); border: 1px solid oklch(0.36 0.05 290 / 0.5);">
+        <h3 style="font-family: 'Fredoka'; font-weight: 700; font-size: 18px; margin: 0 0 4px;">Team members</h3>
+        <p style="font-size: 13px; color: oklch(0.70 0.04 290); margin: 0 0 16px;">Who can sign in, and what they're responsible for.</p>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <sc-for list="{{ teamUsers }}" as="u" hint-placeholder-count="3">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 13px; background: oklch(0.16 0.03 288); border: 1px solid oklch(0.32 0.05 290);">
+              <div style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Fredoka'; font-weight: 700; color: #14101f; background: {{ u.color }};">{{ u.initial }}</div>
+              <div style="flex: 1; min-width: 0;">
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;"><span style="font-family: 'Fredoka'; font-weight: 600; font-size: 15px;">{{ u.name }}</span><span style="font-size: 10.5px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; color: {{ u.color }}; border: 1px solid {{ u.color }};">{{ u.role }}</span></div>
+                <div style="font-size: 12px; color: oklch(0.66 0.04 290); margin-top: 2px;">{{ u.email }} · {{ u.resp }}</div>
+              </div>
+              <button onClick="{{ u.toggle }}" style="font-family: 'Fredoka'; font-weight: 600; font-size: 12px; padding: 6px 11px; border-radius: 9px; border: 1px solid oklch(0.40 0.05 290); background: oklch(0.22 0.03 288); color: {{ u.activeColor }}; cursor: pointer;">{{ u.activeLabel }}</button>
+              <button onClick="{{ u.remove }}" title="Remove" style="font-family: 'Fredoka'; font-weight: 600; font-size: 12px; padding: 6px 10px; border-radius: 9px; border: 1px solid oklch(0.55 0.18 25 / 0.5); background: oklch(0.30 0.10 25 / 0.35); color: oklch(0.86 0.12 30); cursor: pointer;">✕</button>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="padding: 22px; border-radius: 18px; background: oklch(0.19 0.03 288 / 0.8); border: 1px solid oklch(0.36 0.05 290 / 0.5);">
+        <h3 style="font-family: 'Fredoka'; font-weight: 700; font-size: 18px; margin: 0 0 4px;">Create a login</h3>
+        <p style="font-size: 13px; color: oklch(0.70 0.04 290); margin: 0 0 16px;">Add a teammate with a role &amp; responsibilities.</p>
+        <label style="display: block; font-family: 'Fredoka'; font-weight: 600; font-size: 13px; margin-bottom: 6px; color: oklch(0.80 0.03 285);">Name</label>
+        <input value="{{ nuName }}" onInput="{{ setNUName }}" placeholder="Alex" style="width: 100%; font-family: 'Nunito'; font-size: 15px; font-weight: 600; padding: 12px 14px; border-radius: 12px; border: 1px solid oklch(0.42 0.05 290); background: oklch(0.14 0.03 288); color: #fff; outline: none; margin-bottom: 12px;">
+        <label style="display: block; font-family: 'Fredoka'; font-weight: 600; font-size: 13px; margin-bottom: 6px; color: oklch(0.80 0.03 285);">Email</label>
+        <input value="{{ nuEmail }}" onInput="{{ setNUEmail }}" placeholder="alex@neilo.me" style="width: 100%; font-family: 'Nunito'; font-size: 15px; font-weight: 600; padding: 12px 14px; border-radius: 12px; border: 1px solid oklch(0.42 0.05 290); background: oklch(0.14 0.03 288); color: #fff; outline: none; margin-bottom: 12px;">
+        <label style="display: block; font-family: 'Fredoka'; font-weight: 600; font-size: 13px; margin-bottom: 6px; color: oklch(0.80 0.03 285);">Password</label>
+        <input value="{{ nuPass }}" onInput="{{ setNUPass }}" type="password" placeholder="••••••" style="width: 100%; font-family: 'Nunito'; font-size: 15px; font-weight: 600; padding: 12px 14px; border-radius: 12px; border: 1px solid oklch(0.42 0.05 290); background: oklch(0.14 0.03 288); color: #fff; outline: none; margin-bottom: 12px;">
+        <label style="display: block; font-family: 'Fredoka'; font-weight: 600; font-size: 13px; margin-bottom: 6px; color: oklch(0.80 0.03 285);">Role</label>
+        <select value="{{ nuRole }}" onChange="{{ setNURole }}" style="width: 100%; font-family: 'Nunito'; font-size: 15px; font-weight: 600; padding: 12px 14px; border-radius: 12px; border: 1px solid oklch(0.42 0.05 290); background: oklch(0.14 0.03 288); color: #fff; outline: none;">
+          <option>Admin</option><option>Moderator</option><option>Parent</option>
+        </select>
+        <button onClick="{{ addUser }}" style="width: 100%; margin-top: 16px; font-family: 'Fredoka'; font-weight: 600; font-size: 16px; padding: 13px; border-radius: 12px; border: none; cursor: pointer; color: #fff; background: linear-gradient(96deg, oklch(0.66 0.26 300), oklch(0.70 0.25 350));">＋ Add member</button>
+      </div>
+    </div>
+    </sc-if>
+  </div>
+  </sc-if>
+
+  <!-- ============ PARENT DASHBOARD ============ -->
+  <sc-if value="{{ isParent }}" hint-placeholder-val="{{ false }}">
+  <div style="padding-top: 26px; animation: nl-up .4s ease both;">
+    <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 20px;">
+      <h1 style="font-family: 'Fredoka'; font-weight: 700; font-size: clamp(26px,5vw,34px); margin: 0;">Parent dashboard</h1>
+      <span style="font-size: 12px; font-weight: 800; color: oklch(0.82 0.16 350); background: oklch(0.70 0.25 350 / 0.15); padding: 5px 12px; border-radius: 999px; border: 1px solid oklch(0.70 0.25 350 / 0.35);">👨‍👩‍👧 FAMILY</span>
+      <button onClick="{{ goHome }}" style="margin-left: auto; font-family: 'Fredoka'; font-weight: 600; font-size: 13px; padding: 9px 16px; border-radius: 11px; border: 1px solid oklch(0.40 0.05 290); background: oklch(0.22 0.03 288); color: #fff; cursor: pointer;">← Back to site</button>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+      <div style="padding: 22px; border-radius: 18px; background: linear-gradient(110deg, oklch(0.66 0.26 300 / 0.2), oklch(0.70 0.25 350 / 0.12)); border: 1px solid oklch(0.42 0.05 290 / 0.5);">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <div style="width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(140deg, oklch(0.66 0.26 300), oklch(0.70 0.25 350)); display: flex; align-items: center; justify-content: center; font-family: 'Fredoka'; font-weight: 700; font-size: 26px; color: #fff;">N</div>
+          <div><div style="font-family: 'Fredoka'; font-weight: 700; font-size: 20px;">Neil · age 8</div><div style="font-size: 13px; color: oklch(0.74 0.03 285);">GEMS Wellington · Dubai</div></div>
+        </div>
+        <div style="margin-top: 18px;">
+          <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px;"><span style="color: oklch(0.8 0.03 285);">Screen time today</span><span style="font-weight: 700;">{{ playedToday }} / {{ pLimit }} min</span></div>
+          <div style="height: 12px; border-radius: 8px; background: oklch(0.14 0.03 288); overflow: hidden;"><div style="height: 100%; border-radius: 8px; background: linear-gradient(90deg, oklch(0.85 0.20 125), oklch(0.80 0.16 200)); width: {{ pPct }}%;"></div></div>
+          <div style="font-size: 12px; color: oklch(0.66 0.04 290); margin-top: 6px;">{{ pLeft }} minutes left today</div>
+        </div>
+      </div>
+      <div style="padding: 22px; border-radius: 18px; background: oklch(0.19 0.03 288 / 0.8); border: 1px solid oklch(0.36 0.05 290 / 0.5);">
+        <h3 style="font-family: 'Fredoka'; font-weight: 700; font-size: 18px; margin: 0 0 14px;">⏱ Time controls</h3>
+        <label style="display: block; font-size: 13px; color: oklch(0.8 0.03 285); margin-bottom: 8px;">Daily limit: <strong style="color: #fff;">{{ pLimit }} minutes</strong></label>
+        <input type="range" min="15" max="180" step="15" value="{{ pLimit }}" onInput="{{ setPLimit }}" style="width: 100%; accent-color: oklch(0.70 0.25 350);">
+        <div style="display: flex; justify-content: space-between; font-size: 11px; color: oklch(0.6 0.04 290); margin-top: 2px;"><span>15m</span><span>3h</span></div>
+        <div onClick="{{ togglePBedtime }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; cursor: pointer;">
+          <span style="font-size: 14px; color: oklch(0.84 0.03 285);">Bedtime lock · 8pm–7am</span>
+          <div style="width: 44px; height: 26px; border-radius: 999px; background: {{ pBedtimeBg }}; position: relative; transition: background .15s;"><div style="position: absolute; top: 3px; left: {{ pBedtimeX }}; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: left .15s;"></div></div>
+        </div>
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 16px;">
+      <div style="padding: 22px; border-radius: 18px; background: oklch(0.19 0.03 288 / 0.8); border: 1px solid oklch(0.36 0.05 290 / 0.5);">
+        <h3 style="font-family: 'Fredoka'; font-weight: 700; font-size: 18px; margin: 0 0 6px;">🔒 Access controls</h3>
+        <div onClick="{{ togglePApproved }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; cursor: pointer;">
+          <span style="font-size: 14px; color: oklch(0.84 0.03 285);">Only approved games</span>
+          <div style="width: 44px; height: 26px; border-radius: 999px; background: {{ pApprovedBg }}; position: relative; transition: background .15s;"><div style="position: absolute; top: 3px; left: {{ pApprovedX }}; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: left .15s;"></div></div>
+        </div>
+        <div onClick="{{ togglePPublish }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; cursor: pointer;">
+          <span style="font-size: 14px; color: oklch(0.84 0.03 285);">Ask before publishing a game</span>
+          <div style="width: 44px; height: 26px; border-radius: 999px; background: {{ pPublishBg }}; position: relative; transition: background .15s;"><div style="position: absolute; top: 3px; left: {{ pPublishX }}; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: left .15s;"></div></div>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px;">
+          <span style="font-size: 14px; color: oklch(0.84 0.03 285);">Max age rating</span>
+          <select value="{{ pMaxAge }}" onChange="{{ setPMaxAge }}" style="font-family: 'Nunito'; font-size: 14px; font-weight: 600; padding: 8px 12px; border-radius: 10px; border: 1px solid oklch(0.42 0.05 290); background: oklch(0.14 0.03 288); color: #fff; outline: none;"><option>Everyone</option><option>6+</option><option>9+</option></select>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; opacity: 0.7;">
+          <span style="font-size: 14px; color: oklch(0.84 0.03 285);">Chat with strangers <span style="font-size: 11px; color: oklch(0.6 0.04 290);">(always off)</span></span>
+          <div style="width: 44px; height: 26px; border-radius: 999px; background: oklch(0.30 0.04 290); position: relative;"><div style="position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff;"></div></div>
+        </div>
+      </div>
+      <div style="padding: 22px; border-radius: 18px; background: oklch(0.19 0.03 288 / 0.8); border: 1px solid oklch(0.36 0.05 290 / 0.5);">
+        <h3 style="font-family: 'Fredoka'; font-weight: 700; font-size: 18px; margin: 0 0 6px;">📋 Recent activity</h3>
+        <sc-for list="{{ parentActivity }}" as="a" hint-placeholder-count="4">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0; border-top: 1px solid oklch(0.3 0.04 290);">
+            <div><div style="font-family: 'Fredoka'; font-weight: 600; font-size: 14px;">{{ a.game }}</div><div style="font-size: 12px; color: oklch(0.64 0.04 290);">{{ a.when }} · {{ a.cat }}</div></div>
+            <span style="font-size: 13px; font-weight: 700; color: oklch(0.85 0.20 125);">{{ a.mins }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer style="border-top: 1px solid oklch(0.30 0.05 290 / 0.5); background: oklch(0.14 0.03 285 / 0.6);">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 34px 22px; display: flex; flex-wrap: wrap; gap: 30px; justify-content: space-between;">
+      <div style="max-width: 280px;">
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+          <div style="width: 30px; height: 32px;"><dc-import name="NeiloMascot" size="30" hint-size="30px,32px"></dc-import></div>
+          <span style="font-family: 'Fredoka'; font-weight: 700; font-size: 21px; color: #fff;">neilo<span style="color: oklch(0.85 0.20 125);">.me</span></span>
+        </div>
+        <p style="font-size: 13.5px; color: oklch(0.66 0.04 290); line-height: 1.6; margin: 0 0 12px;">Play, create & share games. Made by kids, for kids. 100% family-safe.</p>
+        <div style="display: flex; gap: 8px;">
+          <sc-for list="{{ socials }}" as="s" hint-placeholder-count="4">
+            <div title="{{ s.name }}" style="width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; cursor: pointer; background: oklch(0.22 0.03 288); border: 1px solid oklch(0.36 0.05 290); color: oklch(0.82 0.06 290);">{{ s.tag }}</div>
+          </sc-for>
+        </div>
+      </div>
+      <sc-for list="{{ footCols }}" as="col" hint-placeholder-count="3">
+        <div>
+          <div style="font-family: 'Fredoka'; font-weight: 600; font-size: 14px; color: #fff; margin-bottom: 12px;">{{ col.title }}</div>
+          <div style="display: flex; flex-direction: column; gap: 9px;">
+            <sc-for list="{{ col.links }}" as="l" hint-placeholder-count="4">
+              <span onClick="{{ l.onClick }}" style="font-size: 13.5px; color: oklch(0.70 0.04 290); cursor: pointer;" style-hover="color: #fff;">{{ l.label }}</span>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="max-width: 1240px; margin: 0 auto; padding: 16px 22px; border-top: 1px solid oklch(0.26 0.04 290 / 0.5); font-size: 12.5px; color: oklch(0.58 0.04 290); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+      <span>© 2026 neilo.me · Made with ❤️ by Neil</span>
+      <span>Privacy · Terms · COPPA-compliant · Parent dashboard</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1240, &quot;height&quot;: 900}}">
+class Component extends DCLogic {
+  state = {
+    screen: 'home', home: 'spotlight', query: '', activeCat: 'All',
+    activeGame: 0, adPlaying: false, adLeft: 5, uploadStep: 1, scratchLink: '',
+    adminAuthed: false, adminTab: 'overview', adminPass: '', contactSent: false,
+    intro: (function(){ try { return sessionStorage.getItem('neilo_intro') !== '1'; } catch(e){ return true; } })(),
+    muted: (function(){ try { return localStorage.getItem('neilo_muted') === '1'; } catch(e){ return false; } })(),
+    vol: (function(){ try { var v = parseFloat(localStorage.getItem('neilo_vol')); return isNaN(v) ? 0.6 : v; } catch(e){ return 0.6; } })(),
+    adminUser: null, adminEmail: 'admin@neilo.me', adminError: '',
+    nuName: '', nuEmail: '', nuPass: '', nuRole: 'Moderator',
+    pLimit: 60, pBedtime: true, pApprovedOnly: true, pMaxAge: 'Everyone', pPublishApproval: true,
+    users: (function(){
+      try { var s = localStorage.getItem('neilo_users'); if (s) return JSON.parse(s); } catch(e){}
+      return [
+        { id:1, name:'Neil', email:'admin@neilo.me', pass:'neilo2026', role:'Owner', resp:'Full control — everything', active:true },
+        { id:2, name:'Mum & Dad', email:'parent@neilo.me', pass:'family2026', role:'Parent', resp:'Parent dashboard & time controls', active:true },
+        { id:3, name:'Maya', email:'maya@neilo.me', pass:'mod2026', role:'Moderator', resp:'Review & approve uploaded games', active:true }
+      ];
+    })(),
+    pendingGames: [
+      { id:101, title:'Slime Splat Party', creator:'JellyJet', cat:'Casual', age:'Everyone', link:'scratch.mit.edu/projects/884412', when:'2 min ago', c:['lime','cyan'] },
+      { id:102, title:'Ninja Cat Run', creator:'KaiPixel', cat:'Platformer', age:'Everyone', link:'scratch.mit.edu/projects/901233', when:'14 min ago', c:['violet','pink'] },
+      { id:103, title:'Pizza Panic', creator:'ChefMimi', cat:'Casual', age:'Everyone', link:'scratch.mit.edu/projects/778120', when:'38 min ago', c:['orange','pink'] },
+      { id:104, title:'Dragon Egg Hunt', creator:'NovaKid', cat:'Adventure', age:'6+', link:'scratch.mit.edu/projects/665291', when:'1 hr ago', c:['orange','lime'] },
+      { id:105, title:'Turbo Kart Heroes', creator:'ZoomZoe', cat:'Racing', age:'Everyone', link:'scratch.mit.edu/projects/553088', when:'3 hr ago', c:['cyan','violet'] }
+    ]
+  };
+
+  C = { violet:'oklch(0.64 0.25 300)', cyan:'oklch(0.80 0.16 200)', lime:'oklch(0.85 0.20 125)', pink:'oklch(0.70 0.25 350)', orange:'oklch(0.78 0.17 55)' };
+
+  GAMES = this.buildGames();
+  HEX = { violet:'#a855f7', cyan:'#38d6e0', lime:'#9ef24a', pink:'#ff5db4', orange:'#ff9d3c' };
+  _UNUSED = [
+    { title:'Galaxy Jumper', creator:'Neil', cat:'Platformer', c:['orange','pink'], plays:'18.2K', n:18200, rating:'4.9', desc:'Bounce across neon planets, dodge meteors and collect star coins. Built in Scratch with 12 hand-made levels.' },
+    { title:'Neon Speed Racer', creator:'Neil', cat:'Racing', c:['pink','violet'], plays:'24.7K', n:24700, rating:'4.8', desc:'Drift through glowing tracks at top speed. Beat the clock and unlock 6 wild cars.' },
+    { title:'Cookie Clicker Mania', creator:'PixelPanda', cat:'Casual', c:['lime','cyan'], plays:'12.4K', n:12400, rating:'4.6', desc:'Tap to bake cookies, buy upgrades and build the ultimate cookie empire!' },
+    { title:'Maze Runner Quest', creator:'Neil', cat:'Puzzle', c:['cyan','violet'], plays:'9.8K', n:9800, rating:'4.7', desc:'Find your way through 20 tricky mazes. Watch out for the moving walls!' },
+    { title:'Pixel Pet Rescue', creator:'ZoomZoe', cat:'Adventure', c:['lime','orange'], plays:'15.1K', n:15100, rating:'4.8', desc:'Save the lost pixel pets and bring them home in this cozy adventure.' },
+    { title:'Block Breaker Blitz', creator:'Neil', cat:'Arcade', c:['violet','cyan'], plays:'31.5K', n:31500, rating:'4.9', desc:'Smash every block with your glowing paddle. Power-ups, combos and boss bricks!' },
+    { title:'Dino Dash', creator:'NovaKid', cat:'Arcade', c:['orange','lime'], plays:'7.3K', n:7300, rating:'4.5', desc:'Run, jump and roar! Help the little dino escape the volcano.' },
+    { title:'Magic Paint Studio', creator:'Neil', cat:'Creative', c:['cyan','pink'], plays:'5.6K', n:5600, rating:'4.7', desc:'A sandbox of glowing brushes, stamps and sparkles. Make your own art!' },
+    { title:'Robot Battle Arena', creator:'BitBoss', cat:'Multiplayer', c:['violet','pink'], plays:'21.9K', n:21900, rating:'4.6', desc:'Build a bot, pick your weapons and battle friends in the neon arena.' },
+    { title:'Fruit Catch Frenzy', creator:'ZoomZoe', cat:'Casual', c:['lime','cyan'], plays:'8.1K', n:8100, rating:'4.4', desc:'Catch falling fruit, dodge the bombs and rack up a juicy high score.' },
+    { title:'Space Shooter X', creator:'NovaKid', cat:'Shooter', c:['pink','violet'], plays:'13.7K', n:13700, rating:'4.7', desc:'Blast waves of alien ships and survive the galaxy boss. Pew pew!' },
+    { title:'Puzzle Pop', creator:'PixelPanda', cat:'Puzzle', c:['cyan','lime'], plays:'6.9K', n:6900, rating:'4.5', desc:'Match the colorful pops in this calm, brain-tickling puzzle game.' },
+    { title:'Slime Splat Party', creator:'JellyJet', cat:'Casual', c:['lime','cyan'], plays:'27.3K', n:27300, rating:'4.8', desc:'Squish, splat and bounce wobbly slimes across the screen. Wildly satisfying!' },
+    { title:'Ninja Cat Run', creator:'Neil', cat:'Platformer', c:['violet','pink'], plays:'33.9K', n:33900, rating:'4.9', desc:'Dash, wall-jump and slice through rooftops as the fastest ninja cat in town.' },
+    { title:'Pizza Panic', creator:'ChefMimi', cat:'Casual', c:['orange','pink'], plays:'16.8K', n:16800, rating:'4.6', desc:'Toppings are flying! Build the orders fast before the hungry customers leave.' },
+    { title:'Turbo Kart Heroes', creator:'ZoomZoe', cat:'Racing', c:['cyan','violet'], plays:'29.4K', n:29400, rating:'4.8', desc:'Boost, drift and toss banana peels in this 8-kart neon race to the finish.' },
+    { title:'Shark Escape', creator:'NovaKid', cat:'Adventure', c:['cyan','lime'], plays:'19.2K', n:19200, rating:'4.7', desc:'Swim for your life, grab treasure and outsmart the big hungry shark!' },
+    { title:'Dragon Egg Hunt', creator:'Neil', cat:'Adventure', c:['orange','lime'], plays:'22.6K', n:22600, rating:'4.8', desc:'Explore misty caves, solve runes and hatch your very own baby dragon.' },
+    { title:'Disco Ball Bounce', creator:'BitBoss', cat:'Arcade', c:['pink','violet'], plays:'14.5K', n:14500, rating:'4.5', desc:'Keep the glowing disco ball alive to a thumping beat. How high can you score?' },
+    { title:'Zombie Garden Defense', creator:'PixelPanda', cat:'Multiplayer', c:['lime','violet'], plays:'25.1K', n:25100, rating:'4.7', desc:'Plant goofy sunflower cannons and defend your garden from waves of silly zombies.' },
+    { title:'Emoji Match Mania', creator:'StarMia', cat:'Puzzle', c:['pink','cyan'], plays:'11.7K', n:11700, rating:'4.6', desc:'Swap and match emoji combos in a fast, colorful brain-teaser.' },
+    { title:'Sky Castle Builder', creator:'Neil', cat:'Creative', c:['cyan','violet'], plays:'9.4K', n:9400, rating:'4.7', desc:'Stack floating blocks into the tallest, wildest castle in the clouds.' },
+    { title:'Bubble Pop Kingdom', creator:'JellyJet', cat:'Puzzle', c:['violet','cyan'], plays:'13.3K', n:13300, rating:'4.6', desc:'Aim, shoot and pop bubble clusters to free the trapped kingdom critters.' },
+    { title:'Lava Floor Escape', creator:'KaiPixel', cat:'Platformer', c:['orange','pink'], plays:'20.8K', n:20800, rating:'4.8', desc:'The floor is lava! Leap between platforms and don\u2019t touch the ground.' }
+  ];
+
+  // Real public Scratch projects used as playable demos; each real upload uses its own pasted link.
+  DEMO_IDS = [10128407, 16645485];
+  CATS = ['Arcade','Puzzle','Racing','Adventure','Platformer','Shooter','Creative','Multiplayer','Casual'];
+  catColor(cat){ const m={Arcade:'violet',Puzzle:'cyan',Racing:'pink',Adventure:'lime',Platformer:'orange',Shooter:'pink',Creative:'cyan',Multiplayer:'violet',Casual:'lime'}; return this.C[m[cat]||'violet']; }
+
+  go = (s) => { this.stopGame(); this.setState({ screen: s }); };
+  goHome = () => this.go('home');
+  goBrowse = () => this.go('browse');
+  goUpload = () => this.go('upload');
+  goProfile = () => this.go('profile');
+  goAbout = () => this.go('about');
+  goToolkit = () => this.go('toolkit');
+  setHome = (h) => this.setState({ home: h });
+  setCat = (c) => this.setState({ activeCat: c, screen: 'browse' });
+  setQuery = (e) => this.setState({ query: e.target.value });
+  setScratchLink = (e) => this.setState({ scratchLink: e.target.value });
+  nextStep = () => this.setState(s => ({ uploadStep: Math.min(3, s.uploadStep + 1) }));
+  prevStep = () => this.setState(s => ({ uploadStep: Math.max(1, s.uploadStep - 1) }));
+  resetUpload = () => this.setState({ uploadStep: 1, scratchLink: '', screen: 'upload' });
+  goContact = () => this.go('contact');
+  goAdmin = () => this.go('admin');
+  setAdminPass = (e) => this.setState({ adminPass: e.target.value });
+  setAdminEmail = (e) => this.setState({ adminEmail: e.target.value });
+  adminLogin = () => {
+    const s = this.state;
+    const u = (s.users || []).find(x => x.email.toLowerCase() === s.adminEmail.trim().toLowerCase() && x.pass === s.adminPass && x.active);
+    if (!u) { this.setState({ adminError: 'Wrong email or password.' }); return; }
+    if (u.role === 'Parent') this.setState({ adminAuthed: false, adminError: '', adminPass: '', screen: 'parent' });
+    else this.setState({ adminAuthed: true, adminUser: u, adminError: '', adminPass: '', adminTab: 'overview' });
+  };
+  adminLogout = () => this.setState({ adminAuthed: false, adminUser: null, screen: 'home', adminPass: '', adminError: '' });
+  setAdminTab = (t) => this.setState({ adminTab: t });
+  approve = (id) => this.setState(s => ({ pendingGames: s.pendingGames.filter(p => p.id !== id) }));
+  reject = (id) => this.setState(s => ({ pendingGames: s.pendingGames.filter(p => p.id !== id) }));
+  submitContact = () => this.setState({ contactSent: true });
+  goParent = () => this.go('parent');
+  // audio
+  toggleMute = () => { const m = !this.state.muted; if (window.NeiloArcade) window.NeiloArcade.setMuted(m); this.setState({ muted: m }); };
+  giggleNeilo = (e) => { if (e && e.stopPropagation) e.stopPropagation(); if (window.NeiloArcade) window.NeiloArcade.giggle(); };
+  setVol = (e) => { const v = parseFloat(e.target.value); if (window.NeiloArcade) window.NeiloArcade.setVolume(v); this.setState({ vol: v }); };
+  // intro splash
+  dismissIntro = () => { try { sessionStorage.setItem('neilo_intro', '1'); } catch(e){} clearTimeout(this._introT); this.setState({ intro: false }); };
+  componentDidMount(){
+    if (this.state.intro){
+      setTimeout(() => { try { if (window.NeiloArcade && !this.state.muted) window.NeiloArcade.jingle(); } catch(e){} }, 280);
+      setTimeout(() => { try { if (window.NeiloArcade && !this.state.muted) window.NeiloArcade.giggle(); } catch(e){} }, 1950);
+      this._introT = setTimeout(() => this.dismissIntro(), 3400);
+    }
+  }
+  // user management
+  saveUsers = (users) => { try { localStorage.setItem('neilo_users', JSON.stringify(users)); } catch(e){} this.setState({ users }); };
+  setNUName = (e) => this.setState({ nuName: e.target.value });
+  setNUEmail = (e) => this.setState({ nuEmail: e.target.value });
+  setNUPass = (e) => this.setState({ nuPass: e.target.value });
+  setNURole = (e) => this.setState({ nuRole: e.target.value });
+  addUser = () => {
+    const s = this.state;
+    if (!s.nuName.trim() || !s.nuEmail.trim() || !s.nuPass.trim()) return;
+    const resp = { Owner:'Full control — everything', Admin:'Manage games, users & settings', Moderator:'Review & approve uploaded games', Parent:'Parent dashboard & time controls' }[s.nuRole] || '';
+    const u = { id: Date.now(), name: s.nuName.trim(), email: s.nuEmail.trim(), pass: s.nuPass.trim(), role: s.nuRole, resp, active: true };
+    this.saveUsers([...(s.users || []), u]);
+    this.setState({ nuName: '', nuEmail: '', nuPass: '', nuRole: 'Moderator' });
+  };
+  toggleUser = (id) => this.saveUsers((this.state.users || []).map(u => u.id === id ? { ...u, active: !u.active } : u));
+  removeUser = (id) => this.saveUsers((this.state.users || []).filter(u => u.id !== id));
+  // parent controls
+  setPLimit = (e) => this.setState({ pLimit: parseInt(e.target.value, 10) });
+  setPMaxAge = (e) => this.setState({ pMaxAge: e.target.value });
+  togglePBedtime = () => this.setState(s => ({ pBedtime: !s.pBedtime }));
+  togglePApproved = () => this.setState(s => ({ pApprovedOnly: !s.pApprovedOnly }));
+  togglePPublish = () => this.setState(s => ({ pPublishApproval: !s.pPublishApproval }));
+
+  openGame = (i) => {
+    this.stopGame();
+    this.setState({ screen: 'play', activeGame: i, adPlaying: true, adLeft: 5 });
+    clearInterval(this._ad);
+    this._ad = setInterval(() => {
+      const left = this.state.adLeft - 1;
+      if (left <= 0){
+        clearInterval(this._ad);
+        this.setState({ adLeft: 0, adPlaying: false }, () => requestAnimationFrame(() => this.startGame()));
+      } else {
+        this.setState({ adLeft: left });
+      }
+    }, 1000);
+    if (typeof window !== 'undefined') window.scrollTo(0, 0);
+  };
+  skipAd = () => { clearInterval(this._ad); this.setState({ adPlaying: false }, () => requestAnimationFrame(() => this.startGame())); };
+  componentWillUnmount(){ clearInterval(this._ad); clearTimeout(this._introT); this.stopGame(); }
+
+  // ---- launch the matching mini-game from the arcade engine ----
+  componentDidUpdate(){
+    const S = this.state;
+    const playing = S.screen === 'play' && !S.adPlaying;
+    if (!playing && this._game) this.stopGame();
+    if (playing && !this._game) requestAnimationFrame(() => this.startGame());
+  }
+  canvasClick = () => {};
+  startGame(){
+    if (this.state.screen !== 'play' || this.state.adPlaying) return;
+    const cv = document.getElementById('neilo-game-canvas');
+    if (!cv || this._game || !window.NeiloArcade) return;
+    const g = this.GAMES[this.state.activeGame] || this.GAMES[0];
+    const cols = [ this.HEX[g.c[0]] || '#a855f7', this.HEX[g.c[1]] || '#38d6e0' ];
+    this._game = window.NeiloArcade.createGame(cv, { type: g.t, colors: cols });
+  }
+  stopGame(){ if (this._game && this._game.stop) this._game.stop(); this._game = null; }
+
+  cover(g){ return `linear-gradient(140deg, ${this.C[g.c[0]]}, ${this.C[g.c[1]]})`; }
+  fmt(n){ return n >= 1000 ? (n/1000).toFixed(1).replace(/\.0$/,'') + 'K' : '' + n; }
+  buildGames(){
+    const T = ['catcher','dodger','flappy','breakout','snake','whack','runner','shooter','pop','stacker','jumper','pong'];
+    const CT = ['Arcade','Platformer','Puzzle','Racing','Adventure','Shooter','Creative','Multiplayer','Casual'];
+    const CO = [['violet','cyan'],['pink','violet'],['lime','cyan'],['orange','pink'],['cyan','violet'],['lime','orange'],['violet','pink'],['cyan','lime'],['pink','cyan'],['orange','lime']];
+    const CR = ['Neil','PixelPanda','ZoomZoe','NovaKid','Neil','BitBoss','JellyJet','StarMia','Neil','KaiPixel','ChefMimi','LunaByte','Neil','MaxBlox','RubyRocket','DJSprite'];
+    const D = {
+      catcher:'Catch the falling stars and dodge the bombs — go for a high score!',
+      dodger:'Weave through the falling blocks and survive as long as you can.',
+      flappy:'Tap to flap through the gaps. How far can you fly?',
+      breakout:'Bounce the ball and smash every brick with your paddle.',
+      snake:'Eat, grow longer, and try not to crash into yourself!',
+      whack:'Tap the critters as they pop up — but watch out for bombs.',
+      runner:'Run and leap over the obstacles. Don\u2019t trip!',
+      shooter:'Blast the falling invaders before they reach you.',
+      pop:'Pop the rising bubbles as fast as you can — avoid the bombs.',
+      stacker:'Time your taps to stack the tower as high as you can.',
+      jumper:'Bounce from platform to platform and climb to the sky.',
+      pong:'Keep the ball in play and out-rally the computer.'
+    };
+    const titles = [
+      'Neilo Sling Saga',
+      'Galaxy Jumper','Neon Speed Racer','Cookie Clicker Mania','Maze Runner Quest','Pixel Pet Rescue',
+      'Block Breaker Blitz','Dino Dash','Magic Paint Studio','Robot Battle Arena','Fruit Catch Frenzy',
+      'Space Shooter X','Puzzle Pop','Slime Splat Party','Ninja Cat Run','Pizza Panic',
+      'Turbo Kart Heroes','Shark Escape','Dragon Egg Hunt','Disco Ball Bounce','Zombie Garden Defense',
+      'Emoji Match Mania','Sky Castle Builder','Bubble Pop Kingdom','Lava Floor Escape','Candy Cloud Climber',
+      'Rocket Raccoon Rush','Bouncy Ball Bonanza','Monster Munch Mania','Penguin Slide Party','Laser Maze Master',
+      'Treasure Tap Tower','Jelly Jump Jungle','Star Surfer','Wizard Word Wonders','Kitten Kart Klash',
+      'Flappy Frog Frenzy','Snowball Showdown','Dino Egg Drop','Mega Mole Whack','Color Crash Course',
+      'Bubblegum Blaster','Hyper Hoops','Sushi Stacker','Ghost Gobbler','Robo Runner 3000',
+      'Aqua Dash Adventure','Pixel Parachute','Volcano Vault','Tiny Tank Trouble','Doughnut Dash Deluxe'
+    ];
+    const OV = {
+      'Neilo Sling Saga':'slingshot',
+      'Block Breaker Blitz':'breakout','Ninja Cat Run':'runner','Dino Dash':'runner','Robo Runner 3000':'runner','Doughnut Dash Deluxe':'runner',
+      'Flappy Frog Frenzy':'flappy','Space Shooter X':'shooter','Tiny Tank Trouble':'shooter','Sushi Stacker':'stacker','Sky Castle Builder':'stacker',
+      'Treasure Tap Tower':'stacker','Mega Mole Whack':'whack','Pizza Panic':'whack','Bubble Pop Kingdom':'pop','Bubblegum Blaster':'pop',
+      'Disco Ball Bounce':'pong','Hyper Hoops':'pong','Maze Runner Quest':'snake','Ghost Gobbler':'snake','Fruit Catch Frenzy':'catcher',
+      'Pixel Parachute':'catcher','Dino Egg Drop':'catcher','Snowball Showdown':'dodger','Laser Maze Master':'dodger','Turbo Kart Heroes':'dodger',
+      'Neon Speed Racer':'dodger','Galaxy Jumper':'jumper','Jelly Jump Jungle':'jumper','Candy Cloud Climber':'jumper','Star Surfer':'jumper'
+    };
+    const DESC_NEO = 'Pull neilo back on the slingshot and fling him at the towers across 6 levels — Neil\u2019s very own mascot game!';
+    return titles.map((title, i) => {
+      const t = OV[title] || T[i % T.length];
+      const n = title === 'Neilo Sling Saga' ? 52800 : 3200 + ((i * 7919 + 1234) % 46000);
+      const c = t === 'slingshot' ? ['violet','pink'] : CO[i % CO.length];
+      return { title, creator: CR[i % CR.length], cat: t === 'slingshot' ? 'Arcade' : CT[i % CT.length], t, c, n, plays: this.fmt(n), rating: title === 'Neilo Sling Saga' ? '5.0' : (4.3 + ((i * 3) % 7) / 10).toFixed(1), desc: t === 'slingshot' ? DESC_NEO : D[t] };
+    });
+  }
+
+  renderVals() {
+    const S = this.state;
+    const withOpen = this.GAMES.map((g, i) => {
+      const sid = g.sid || this.DEMO_IDS[i % this.DEMO_IDS.length];
+      return {
+        ...g, cover: this.cover(g),
+        creatorInitial: g.creator[0],
+        sid, embed: `https://scratch.mit.edu/projects/${sid}/embed`,
+        scratchUrl: `https://scratch.mit.edu/projects/${sid}/`,
+        open: () => this.openGame(i)
+      };
+    });
+
+    const navDef = [
+      { key:'home', label:'Home', go:this.goHome },
+      { key:'browse', label:'Browse', go:this.goBrowse },
+      { key:'upload', label:'Upload', go:this.goUpload },
+      { key:'about', label:'About', go:this.goAbout },
+      { key:'contact', label:'Contact', go:this.goContact }
+    ];
+    const navItems = navDef.map(n => ({
+      label:n.label, onClick:n.go,
+      bg: S.screen===n.key ? 'oklch(0.30 0.06 295)' : 'transparent',
+      color: S.screen===n.key ? '#fff' : 'oklch(0.78 0.03 285)'
+    }));
+
+    const homeStyles = [
+      { key:'spotlight', label:'Spotlight' },
+      { key:'grid', label:'Grid' },
+      { key:'magazine', label:'Magazine' }
+    ].map(h => ({
+      label:h.label, onClick:()=>this.setHome(h.key),
+      bg: S.home===h.key ? 'linear-gradient(96deg, oklch(0.66 0.26 300), oklch(0.70 0.25 350))' : 'transparent',
+      color: S.home===h.key ? '#fff' : 'oklch(0.74 0.03 285)'
+    }));
+
+    const marquee = [...this.CATS, ...this.CATS].map(c => ({
+      name:c, color:this.catColor(c), onClick:()=>this.setCat(c)
+    }));
+
+    const popular = [...withOpen].sort((a,b)=>b.n-a.n).slice(0,8);
+    const rails = [
+      { title:'🔥 Trending now', games: [...withOpen].sort((a,b)=>b.n-a.n).slice(0,6) },
+      { title:'✨ New from young creators', games: withOpen.slice(6,12) },
+      { title:'⭐ Staff picks', games: withOpen.filter(g=>parseFloat(g.rating)>=4.7).slice(0,6) }
+    ];
+
+    const q = S.query.trim().toLowerCase();
+    const filteredGames = withOpen.filter(g =>
+      (S.activeCat==='All' || g.cat===S.activeCat) &&
+      (q==='' || g.title.toLowerCase().includes(q) || g.creator.toLowerCase().includes(q) || g.cat.toLowerCase().includes(q))
+    );
+    const resultLabel = `${filteredGames.length} games` + (S.activeCat!=='All' ? ` in ${S.activeCat}` : '') + (q ? ` matching "${S.query}"` : '');
+
+    const catChips = ['All', ...this.CATS].map(c => {
+      const active = S.activeCat===c;
+      const col = c==='All' ? this.C.violet : this.catColor(c);
+      return { name:c, onClick:()=>this.setCat(c),
+        border: active ? col : 'oklch(0.36 0.05 290 / 0.6)',
+        bg: active ? col.replace(')', ' / 0.18)') : 'oklch(0.20 0.03 288 / 0.6)',
+        color: active ? col : 'oklch(0.80 0.03 285)' };
+    });
+
+    const current = withOpen[S.activeGame];
+    const related = withOpen.filter((_,i)=>i!==S.activeGame).slice(0,4);
+
+    const neilGames = withOpen.filter(g=>g.creator==='Neil');
+    const neilTotal = neilGames.reduce((s,g)=>s+g.n,0);
+    const neil = { games:neilGames, gameCount:neilGames.length, totalPlays: neilTotal>=1000 ? (neilTotal/1000).toFixed(1)+'K' : neilTotal };
+
+    const uploadSteps = [
+      { n:1, label:'Link' }, { n:2, label:'Details' }, { n:3, label:'Done' }
+    ].map((s,idx) => {
+      const done = S.uploadStep >= s.n;
+      return { n:s.n, label:s.label,
+        bg: done ? 'linear-gradient(96deg, oklch(0.66 0.26 300), oklch(0.70 0.25 350))' : 'oklch(0.24 0.03 288)',
+        color: done ? '#fff' : 'oklch(0.62 0.04 290)',
+        labelColor: done ? '#fff' : 'oklch(0.62 0.04 290)',
+        line: idx < 2 };
+    });
+    const uploadCats = ['Arcade','Puzzle','Racing','Adventure','Platformer','Creative'].map(c=>({name:c,color:this.catColor(c)}));
+
+    const safety = [
+      { icon:'🛡️', title:'Human-reviewed', body:'A real person checks every game before it appears. No surprises.' },
+      { icon:'🤫', title:'No stranger chat', body:'Kids can play and publish without messaging or sharing personal info.' },
+      { icon:'👨‍👩‍👧', title:'Parent dashboard', body:'Grown-ups can see what their child plays and publishes, any time.' }
+    ];
+
+    const kit = [
+      { icon:'🔎', title:'SEO built in', tint:'oklch(0.30 0.10 200 / 0.4)', items:['Unique title + meta description per game page','Open Graph & Twitter cards for rich link previews','Auto-generated sitemap.xml & robots.txt','Schema.org VideoGame structured data','Clean, keyword-friendly URLs (neilo.me/galaxy-jumper)','Fast loading + mobile-first (Core Web Vitals)'] },
+      { icon:'📣', title:'Marketing & sharing', tint:'oklch(0.30 0.12 350 / 0.4)', items:['One-tap share to WhatsApp, classroom & social','Embeddable game widget for blogs & school sites','Referral links — invite friends, climb the leaderboard','Weekly “new games” email digest','QR code per game for posters & flyers'] },
+      { icon:'💰', title:'Ad revenue', tint:'oklch(0.30 0.12 130 / 0.4)', items:['Plugs into global ad platforms — Google, Facebook, Instagram & LinkedIn','Leverages their infrastructure for reach & fill','Family-safe, kid-appropriate inventory only','Home leaderboard, in-game sidebar & skippable pre-roll','Direct deals too — sponsors can advertise with us directly','Revenue share with top young creators'] },
+      { icon:'📈', title:'Analytics', tint:'oklch(0.30 0.10 290 / 0.4)', items:['Plays, likes & play-time per game','Where players come from (search, social, referral)','Creator dashboard with growth charts','A/B test thumbnails & titles'] },
+      { icon:'🏆', title:'Engagement', tint:'oklch(0.32 0.12 55 / 0.4)', items:['Daily streaks & badges to keep kids coming back','Leaderboards per game and per creator','“Game of the week” featured spotlight','Follow favorite creators for new releases'] },
+      { icon:'🔒', title:'Trust & compliance', tint:'oklch(0.30 0.06 290 / 0.5)', items:['COPPA / GDPR-K compliant data handling','No personal data collected from children','Cookie & ad consent for grown-ups','Clear privacy policy + parent controls'] }
+    ];
+
+    const metaSnippet = [
+      '<title>Galaxy Jumper — Free Online Game | neilo.me</title>',
+      '<meta name="description" content="Play Galaxy Jumper free on neilo.me — a neon platformer by Neil. No download, 100% family-safe.">',
+      '<meta property="og:title" content="Galaxy Jumper — Play free on neilo.me">',
+      '<meta property="og:image" content="https://neilo.me/games/galaxy-jumper/cover.png">',
+      '<meta name="twitter:card" content="summary_large_image">',
+      '<link rel="canonical" href="https://neilo.me/galaxy-jumper">',
+      '<' + 'script type="application/ld+json">{ "@type":"VideoGame", "name":"Galaxy Jumper", "author":"Neil" }</' + 'script>'
+    ].join('\n');
+
+    const socials = [
+      { name:'YouTube', tag:'YT' }, { name:'TikTok', tag:'TT' }, { name:'Instagram', tag:'IG' }, { name:'Discord', tag:'DC' }
+    ];
+    const footCols = [
+      { title:'Play', links:[{label:'All games',onClick:this.goBrowse},{label:'New games',onClick:this.goBrowse},{label:'Top creators',onClick:this.goProfile},{label:'Categories',onClick:this.goBrowse}] },
+      { title:'Create', links:[{label:'Upload a game',onClick:this.goUpload},{label:'Creator guide',onClick:this.goUpload},{label:'Your profile',onClick:this.goProfile}] },
+      { title:'About', links:[{label:'About neilo',onClick:this.goAbout},{label:'For parents',onClick:this.goParent},{label:'Growth Kit',onClick:this.goToolkit},{label:'Contact',onClick:this.goContact},{label:'Advertise with us',onClick:this.goContact},{label:'Admin login',onClick:this.goAdmin}] }
+    ];
+
+    // ---- admin analytics ----
+    const week = [ {d:'Mon',v:142},{d:'Tue',v:168},{d:'Wed',v:155},{d:'Thu',v:189},{d:'Fri',v:226},{d:'Sat',v:312},{d:'Sun',v:298} ];
+    const wkMax = Math.max(...week.map(w=>w.v));
+    const traffic = week.map(w=>({ d:w.d, label:w.v+'K', h: Math.round(w.v/wkMax*100) }));
+
+    const topByPlays = [...withOpen].sort((a,b)=>b.n-a.n).slice(0,7);
+    const topMax = topByPlays[0].n;
+    const palette = ['violet','cyan','lime','pink','orange','violet','cyan'];
+    const topGames = topByPlays.map((g,i)=>({ title:g.title, creator:g.creator, plays:g.plays, w:Math.round(g.n/topMax*100), color:this.C[palette[i]] }));
+
+    const catAgg = {};
+    withOpen.forEach(g=>{ catAgg[g.cat]=(catAgg[g.cat]||0)+g.n; });
+    const catTot = Object.values(catAgg).reduce((s,v)=>s+v,0);
+    const catBreak = Object.entries(catAgg).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([name,v])=>({ name, pct:Math.round(v/catTot*100), color:this.catColor(name) }));
+
+    const sources = [ {name:'Google search',pct:42,color:this.C.cyan},{name:'TikTok & Shorts',pct:24,color:this.C.pink},{name:'Direct & bookmarks',pct:16,color:this.C.lime},{name:'School / referral',pct:11,color:this.C.violet},{name:'Other',pct:7,color:this.C.orange} ];
+    const adSlots = [ {name:'In-game pre-roll',rev:'$3,180',pct:43,color:this.C.violet},{name:'Home leaderboard',rev:'$1,920',pct:26,color:this.C.cyan},{name:'Sidebar 300×250',rev:'$1,490',pct:20,color:this.C.lime},{name:'Interstitial',rev:'$850',pct:11,color:this.C.pink} ];
+    const kpis = [
+      {label:'Plays this month',value:'1.24M',delta:'+18%',color:this.C.cyan,icon:'▶'},
+      {label:'Daily players',value:'9,820',delta:'+12%',color:this.C.lime,icon:'🎮'},
+      {label:'Ad revenue (mo)',value:'$7,440',delta:'+23%',color:'oklch(0.85 0.18 130)',icon:'💰'},
+      {label:'Pending approvals',value:''+S.pendingGames.length,delta:'needs review',color:this.C.pink,icon:'⏳'}
+    ];
+    const pending = S.pendingGames.map(p=>({ ...p, cover:`linear-gradient(140deg, ${this.C[p.c[0]]}, ${this.C[p.c[1]]})`, catColor:this.catColor(p.cat), approve:()=>this.approve(p.id), reject:()=>this.reject(p.id) }));
+    const adminTabs = [ {key:'overview',label:'Overview'},{key:'approvals',label:`Approvals · ${S.pendingGames.length}`},{key:'games',label:'Top games'},{key:'team',label:'Team & roles'} ].map(t=>({
+      label:t.label, onClick:()=>this.setAdminTab(t.key),
+      bg: S.adminTab===t.key ? 'linear-gradient(96deg, oklch(0.66 0.26 300), oklch(0.70 0.25 350))' : 'transparent',
+      color: S.adminTab===t.key ? '#fff' : 'oklch(0.74 0.03 285)'
+    }));
+    const contactReasons = [
+      {icon:'📣',title:'Advertise with us',body:'Reach 9,800+ daily young players through family-safe ad slots & sponsorships.',tint:'oklch(0.30 0.12 350 / 0.4)'},
+      {icon:'🤝',title:'Partnerships',body:'Schools, coding clubs and edu brands — let\u2019s bring more kids into the arcade.',tint:'oklch(0.30 0.10 200 / 0.4)'},
+      {icon:'🛟',title:'Support & safety',body:'Report a game, ask a question, or request a parent account review.',tint:'oklch(0.30 0.10 130 / 0.4)'},
+      {icon:'📰',title:'Press & media',body:'Writing about kids who code? Grab our media kit and founder story.',tint:'oklch(0.30 0.10 55 / 0.4)'}
+    ];
+
+    const roleColor = { Owner:this.C.lime, Admin:this.C.cyan, Moderator:this.C.violet, Parent:this.C.pink };
+    const teamUsers = (S.users || []).map(u => ({ ...u, color: roleColor[u.role] || this.C.violet, initial: (u.name || '?')[0].toUpperCase(), toggle: () => this.toggleUser(u.id), remove: () => this.removeUser(u.id), activeLabel: u.active ? 'Active' : 'Disabled', activeColor: u.active ? this.C.lime : 'oklch(0.6 0.04 290)' }));
+    const tg = (v) => ({ bg: v ? 'oklch(0.70 0.25 350)' : 'oklch(0.30 0.04 290)', x: v ? '21px' : '3px' });
+    const tgB = tg(S.pBedtime), tgA = tg(S.pApprovedOnly), tgP = tg(S.pPublishApproval);
+    const playedToday = 42, pPct = Math.min(100, Math.round(playedToday / S.pLimit * 100)), pLeft = Math.max(0, S.pLimit - playedToday);
+    const parentActivity = [
+      { game:'Neo Sling Saga', mins:'14 min', when:'Today · 4:12pm', cat:'Arcade' },
+      { game:'Galaxy Jumper', mins:'11 min', when:'Today · 3:40pm', cat:'Platformer' },
+      { game:'Maze Runner Quest', mins:'9 min', when:'Today · 2:05pm', cat:'Puzzle' },
+      { game:'Bubble Pop Kingdom', mins:'8 min', when:'Yesterday', cat:'Puzzle' }
+    ];
+
+    return {
+      isHome:S.screen==='home', isBrowse:S.screen==='browse', isPlay:S.screen==='play',
+      intro:S.intro, dismissIntro:this.dismissIntro,
+      muted:S.muted, soundOn:!S.muted, vol:S.vol, toggleMute:this.toggleMute, setVol:this.setVol,
+      adminEmail:S.adminEmail, setAdminEmail:this.setAdminEmail, adminError:S.adminError, hasAdminError:!!S.adminError, adminUser:S.adminUser,
+      teamUsers, roleOptions:['Admin','Moderator','Parent'], nuName:S.nuName, nuEmail:S.nuEmail, nuPass:S.nuPass, nuRole:S.nuRole,
+      setNUName:this.setNUName, setNUEmail:this.setNUEmail, setNUPass:this.setNUPass, setNURole:this.setNURole,
+      addUser:this.addUser, toggleUser:this.toggleUser, removeUser:this.removeUser, isAdminTeam:S.adminTab==='team',
+      isParent:S.screen==='parent', goParent:this.goParent,
+      pLimit:S.pLimit, setPLimit:this.setPLimit, pBedtime:S.pBedtime, pApprovedOnly:S.pApprovedOnly, pPublishApproval:S.pPublishApproval, pMaxAge:S.pMaxAge,
+      togglePBedtime:this.togglePBedtime, togglePApproved:this.togglePApproved, togglePPublish:this.togglePPublish, setPMaxAge:this.setPMaxAge,
+      playedToday, pPct, pLeft, parentActivity,
+      soundIcon: S.muted ? '🔇' : '🔊', soundTitle: S.muted ? 'Sound off — tap for sound' : 'Sound on — tap to mute', giggleNeilo: this.giggleNeilo,
+      pBedtimeBg:tgB.bg, pBedtimeX:tgB.x, pApprovedBg:tgA.bg, pApprovedX:tgA.x, pPublishBg:tgP.bg, pPublishX:tgP.x,
+      isContact:S.screen==='contact', isAdminLogin:S.screen==='admin' && !S.adminAuthed, isAdmin:S.screen==='admin' && S.adminAuthed,
+      isAdminOverview:S.adminTab==='overview', isAdminApprovals:S.adminTab==='approvals', isAdminGames:S.adminTab==='games',
+      traffic, topGames, catBreak, sources, adSlots, kpis, pending, adminTabs, contactReasons,
+      adminPass:S.adminPass, setAdminPass:this.setAdminPass, adminLogin:this.adminLogin, adminLogout:this.adminLogout,
+      goContact:this.goContact, goAdmin:this.goAdmin, contactSent:S.contactSent, formOpen:!S.contactSent, submitContact:this.submitContact,
+      hasPending:S.pendingGames.length>0, noPending:S.pendingGames.length===0,
+      isUpload:S.screen==='upload', isProfile:S.screen==='profile', isAbout:S.screen==='about', isToolkit:S.screen==='toolkit',
+      isSpotlight:S.home==='spotlight', isGrid:S.home==='grid', isMag:S.home==='magazine',
+      showGrid: S.home==='spotlight' || S.home==='grid',
+      homeStyles, navItems, marquee, popular, rails,
+      featured: withOpen.find(g => g.t === 'slingshot') || withOpen[5], filteredGames, resultLabel, catChips,
+      current, related, neil,
+      uploadSteps, uploadCats, isUStep1:S.uploadStep===1, isUStep2:S.uploadStep===2, isUStep3:S.uploadStep===3,
+      adPlaying:S.adPlaying, adLeft:S.adLeft, skipAd:this.skipAd, gameReady:!S.adPlaying,
+      canvasRef: this._canvasRef || (this._canvasRef = React.createRef()), canvasClick: this.canvasClick,
+      query:S.query, setQuery:this.setQuery, scratchLink:S.scratchLink, setScratchLink:this.setScratchLink,
+      nextStep:this.nextStep, prevStep:this.prevStep, resetUpload:this.resetUpload,
+      goHome:this.goHome, goBrowse:this.goBrowse, goUpload:this.goUpload, goProfile:this.goProfile, goAbout:this.goAbout, goToolkit:this.goToolkit,
+      safety, kit, metaSnippet, socials, footCols
+    };
+  }
+}
+</script>
+</body>
+</html>
